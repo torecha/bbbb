@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>BrewPhone — Brewlish Mystery Series 1「Hotel Lumière事件」</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#1F3B2C"/><g transform="translate(60,60)" fill="none" stroke="#C9AF7F" stroke-width="6" stroke-linecap="round"><path d="M10 30 h50 v28 a25 25 0 0 1 -50 0 z"/><path d="M60 36 h8 a10 10 0 0 1 0 20 h-8"/><path d="M25 18 q-6 -8 2 -14 M43 18 q-6 -8 2 -14"/></g></svg>
+</template>
+<style>
+  :root{
+    --cream:#F4EDE0; --ivory:#FBF7EE; --paper:#F7F1E3;
+    --green:#1F3B2C; --green2:#2C4A38; --brown:#4A3626; --brown2:#6B5138;
+    --gold:#C9AF7F; --gold2:#A98E5D; --wgray:#8C8578; --ink:#2E2A22; --ink2:#5C5546;
+    --line:rgba(74,54,38,.14);
+    --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+    --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    --latin:"Cormorant Garamond","Shippori Mincho",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:var(--sans); color:var(--ink); background:#17251D;
+    background:radial-gradient(120% 90% at 50% 0%, #24382C 0%, #17251D 55%, #101B14 100%);
+    display:flex; align-items:center; justify-content:center; min-height:100vh; padding:28px 0;
+  }
+  /* ---------- device ---------- */
+  #device{
+    width:396px; height:838px; max-height:calc(100vh - 40px);
+    background:#0E0C09; border-radius:54px; padding:12px;
+    box-shadow:0 40px 90px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.4), inset 0 0 0 2px #2A2620, inset 0 0 0 5px #0A0908;
+    position:relative; flex:none;
+  }
+  #screenWrap{width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--cream);position:relative;display:flex;flex-direction:column}
+  #notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:28px;background:#0E0C09;border-radius:16px;z-index:60}
+  @media (max-width:480px), (max-height:760px){
+    body{padding:0;background:var(--cream)}
+    #device{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
+    #screenWrap{border-radius:0}
+    #notch{display:none}
+  }
+  /* ---------- status bar ---------- */
+  #statusbar{
+    flex:none;height:54px;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 26px 6px;font-family:var(--latin);font-size:15px;font-weight:600;letter-spacing:.04em;color:var(--brown);
+    position:relative;z-index:50;
+  }
+  #statusbar.dark{color:var(--cream)}
+  #statusbar .carrier{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;padding-bottom:2px;display:flex;align-items:center;gap:6px}
+  #statusbar .batt{display:flex;align-items:center;gap:5px;padding-bottom:1px}
+  #statusbar .batt svg{display:block}
+  /* ---------- app viewport ---------- */
+  #app{flex:1;overflow:hidden;position:relative}
+  .screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none;animation:scrIn .32s ease both}
+  .screen::-webkit-scrollbar{display:none}
+  @keyframes scrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  /* ---------- shared ---------- */
+  .navbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;
+    background:linear-gradient(var(--cream) 78%, rgba(244,237,224,0));backdrop-filter:blur(6px)}
+  .navbar .backbtn{border:none;background:none;font-family:var(--sans);font-size:14px;color:var(--brown2);display:flex;align-items:center;gap:2px;cursor:pointer;padding:6px 8px;border-radius:10px}
+  .navbar .backbtn:active{background:rgba(74,54,38,.08)}
+  .navbar .ttl{font-family:var(--serif);font-weight:600;font-size:16px;color:var(--ink);flex:1;text-align:center;padding-right:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pad{padding:4px 20px 40px}
+  .apptitle{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--ink);padding:10px 20px 2px}
+  .appsub{font-size:11.5px;letter-spacing:.14em;color:var(--wgray);padding:0 20px 14px;text-transform:uppercase;font-family:var(--latin);font-weight:600}
+  .chip{display:inline-flex;align-items:center;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--ivory);color:var(--brown);cursor:pointer}
+  .card{background:var(--ivory);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(74,54,38,.06)}
+  button{font-family:inherit}
+  .fadein{animation:fdIn .5s ease both}@keyframes fdIn{from{opacity:0}to{opacity:1}}
+  /* ---------- lock / code ---------- */
+  .lockbg{min-height:100%;display:flex;flex-direction:column;background:
+    radial-gradient(90% 55% at 50% -5%, rgba(201,175,127,.24), transparent 60%),
+    linear-gradient(180deg,#22392C 0%, #1F3B2C 45%, #17281E 100%)}
+  .lockinner{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 30px 40px;text-align:center}
+  .lockmark{width:78px;height:78px;border-radius:50%;border:1px solid rgba(201,175,127,.5);display:flex;align-items:center;justify-content:center;margin-bottom:22px;background:rgba(201,175,127,.06)}
+  .lock-series{font-family:var(--latin);font-size:12px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin-bottom:10px}
+  .lock-title{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--cream);line-height:1.4}
+  .lock-case{font-family:var(--serif);font-size:15px;color:rgba(244,237,224,.75);margin-top:6px;letter-spacing:.08em}
+  .lock-lead{font-size:12.5px;line-height:2;color:rgba(244,237,224,.62);margin:26px 0 30px}
+  .codeinput{width:100%;max-width:270px;background:rgba(244,237,224,.07);border:1px solid rgba(201,175,127,.45);border-radius:14px;
+    padding:15px 16px;font-family:var(--latin);font-size:22px;letter-spacing:.28em;text-align:center;color:var(--cream);outline:none;text-transform:uppercase}
+  .codeinput::placeholder{color:rgba(244,237,224,.28);font-size:14px;letter-spacing:.18em}
+  .codeinput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,175,127,.16)}
+  .codebtn{margin-top:16px;width:100%;max-width:270px;padding:15px;border-radius:14px;border:none;cursor:pointer;
+    background:linear-gradient(180deg,#D6BE8E,#C9AF7F);color:#2E2416;font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.14em}
+  .codebtn:active{transform:translateY(1px)}
+  .codeskip{margin-top:14px;background:none;border:none;color:rgba(244,237,224,.5);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .codeerr{height:20px;margin-top:12px;font-size:12px;color:#E8A48B;letter-spacing:.06em}
+  .shake{animation:shk .4s}
+  @keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+  .lockfoot{padding:0 0 26px;text-align:center;font-family:var(--latin);font-size:10px;letter-spacing:.3em;color:rgba(244,237,224,.3);text-transform:uppercase}
+  /* unlock overlay */
+  #unlockfx{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(75% 55% at 50% 45%, rgba(201,175,127,.38), rgba(31,59,44,.97) 70%);opacity:0;pointer-events:none;transition:opacity .5s}
+  #unlockfx.on{opacity:1;pointer-events:auto}
+  #unlockfx .ring{width:120px;height:120px;border-radius:50%;border:1px solid rgba(201,175,127,.7);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 50px rgba(201,175,127,.35), inset 0 0 30px rgba(201,175,127,.15);animation:pulse 2.2s ease infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(201,175,127,.3), inset 0 0 26px rgba(201,175,127,.12)}50%{box-shadow:0 0 70px rgba(201,175,127,.5), inset 0 0 40px rgba(201,175,127,.22)}}
+  #unlockfx .d{font-family:var(--latin);font-size:30px;letter-spacing:.1em;color:var(--cream)}
+  #unlockfx .t{margin-top:20px;font-family:var(--serif);font-size:19px;color:var(--cream)}
+  #unlockfx .s{margin-top:8px;font-size:12px;letter-spacing:.2em;color:var(--gold);font-family:var(--latin);text-transform:uppercase}
+  /* ---------- home ---------- */
+  .home-head{padding:14px 22px 4px}
+  .home-brand{display:flex;align-items:baseline;justify-content:space-between}
+  .home-brand h1{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--green)}
+  .home-brand .lv{font-family:var(--latin);font-size:12px;letter-spacing:.18em;color:var(--gold2);text-transform:uppercase;font-weight:600}
+  .home-case{font-size:11.5px;color:var(--wgray);margin-top:3px;letter-spacing:.05em}
+  .lvbar{margin:14px 0 4px;height:5px;border-radius:99px;background:rgba(74,54,38,.12);overflow:hidden}
+  .lvbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  .appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px;padding:18px 22px 8px}
+  .appicon{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;position:relative}
+  .appicon .ic{width:62px;height:62px;border-radius:17px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 8px rgba(46,42,34,.16), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+  .appicon:active .ic{transform:scale(.93)}
+  .appicon .lb{font-size:11px;color:var(--ink2);letter-spacing:.02em}
+  .appicon .badge{position:absolute;top:-6px;right:8px;min-width:21px;height:21px;border-radius:99px;background:#B4543C;color:#FFF7EC;
+    font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px;box-shadow:0 2px 5px rgba(0,0,0,.25);font-family:var(--latin)}
+  .appicon.dim .ic{filter:grayscale(.55) opacity(.55)}
+  .tl-h{display:flex;align-items:baseline;justify-content:space-between;padding:20px 22px 10px}
+  .tl-h b{font-family:var(--serif);font-size:15px;color:var(--ink)}
+  .tl-h span{font-size:10.5px;letter-spacing:.18em;color:var(--wgray);font-family:var(--latin);text-transform:uppercase}
+  .tl{margin:0 22px 14px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--ivory)}
+  .tl-row{display:flex;align-items:center;gap:13px;padding:11px 16px;border-bottom:1px solid var(--line);position:relative}
+  .tl-row:last-child{border-bottom:none}
+  .tl-num{font-family:var(--latin);font-weight:600;font-size:13px;width:46px;flex:none;letter-spacing:.05em}
+  .tl-row.open .tl-num{color:var(--green)}
+  .tl-row.lock .tl-num{color:rgba(140,133,120,.75)}
+  .tl-t{flex:1;font-size:13px}
+  .tl-row.open .tl-t{color:var(--ink)}
+  .tl-row.lock .tl-t{color:rgba(140,133,120,.8)}
+  .tl-st{font-family:var(--latin);font-size:9.5px;letter-spacing:.2em;font-weight:600}
+  .tl-row.open .tl-st{color:var(--gold2)}
+  .tl-row.lock .tl-st{color:rgba(140,133,120,.6)}
+  .tl-row.glow{animation:rowGlow 2.4s ease 1}
+  @keyframes rowGlow{0%{background:rgba(201,175,127,.4)}100%{background:transparent}}
+  .home-foot{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 22px 30px}
+  .entercode{width:100%;padding:13px;border-radius:13px;border:1px solid rgba(169,142,93,.5);background:rgba(201,175,127,.14);
+    color:var(--brown);font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.1em;cursor:pointer}
+  .entercode:active{background:rgba(201,175,127,.26)}
+  .resetbtn{background:none;border:none;font-size:10.5px;color:rgba(140,133,120,.85);letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+  /* ---------- mail ---------- */
+  .mailrow{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:none;border-right:none;border-top:none;width:100%;text-align:left}
+  .mailrow:active{background:rgba(74,54,38,.05)}
+  .mavatar{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:16px;font-weight:700;color:var(--cream)}
+  .m-body{flex:1;min-width:0}
+  .m-top{display:flex;align-items:baseline;gap:8px}
+  .m-from{font-weight:700;font-size:13.5px;color:var(--ink);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-day{font-family:var(--latin);font-size:11px;color:var(--wgray);letter-spacing:.08em;flex:none}
+  .m-subj{font-size:12.5px;color:var(--brown);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-prev{font-size:11.5px;color:var(--wgray);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-dot{width:9px;height:9px;border-radius:50%;background:#B4543C;flex:none;margin-top:6px}
+  .m-dot.off{background:transparent}
+  .mail-day-sep{padding:16px 20px 6px;font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;color:var(--gold2);text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px}
+  .mail-day-sep::after{content:"";flex:1;height:1px;background:var(--line)}
+  .lockedrow{display:flex;align-items:center;gap:10px;padding:16px 20px;color:rgba(140,133,120,.75);font-size:12px}
+  .mv-head{padding:6px 22px 14px;border-bottom:1px solid var(--line)}
+  .mv-subj{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .mv-meta{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .mv-meta .who{flex:1}
+  .mv-meta .nm{font-size:13px;font-weight:700;color:var(--ink)}
+  .mv-meta .tm{font-size:11px;color:var(--wgray);margin-top:1px;font-family:var(--latin);letter-spacing:.06em}
+  .mv-body{padding:20px 24px 10px;font-size:13.5px;line-height:2.15;color:var(--ink);white-space:pre-wrap}
+  .mv-att{padding:10px 22px 40px}
+  .mv-att-h{font-size:10.5px;letter-spacing:.2em;color:var(--wgray);font-family:var(--latin);text-transform:uppercase;font-weight:700;margin-bottom:9px}
+  .attcard{display:flex;align-items:center;gap:11px;padding:11px 14px;border:1px solid var(--line);border-radius:13px;background:var(--ivory);cursor:pointer;width:100%;text-align:left;margin-bottom:8px}
+  .attcard:active{background:var(--paper)}
+  .attcard .fn{font-size:12.5px;color:var(--brown);font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .attcard .ft{font-family:var(--latin);font-size:9.5px;letter-spacing:.14em;color:var(--wgray);text-transform:uppercase}
+  /* ---------- files ---------- */
+  .filegrid{display:flex;flex-direction:column;gap:12px;padding:6px 20px 40px}
+  .fcard{display:flex;gap:14px;padding:14px 16px;border-radius:16px;cursor:pointer;border:1px solid var(--line);background:var(--ivory);width:100%;text-align:left;box-shadow:0 1px 3px rgba(74,54,38,.06)}
+  .fcard:active{transform:scale(.99)}
+  .ftab{width:44px;height:56px;border-radius:6px;flex:none;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;
+    font-family:var(--latin);font-size:8px;letter-spacing:.08em;font-weight:700;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .ftab::before{content:"";position:absolute;top:7px;left:7px;right:7px;height:2px;background:currentColor;opacity:.5}
+  .ftab::after{content:"";position:absolute;top:12px;left:7px;right:14px;height:2px;background:currentColor;opacity:.3}
+  .f-info{flex:1;min-width:0}
+  .f-kind{font-family:var(--latin);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gold2)}
+  .f-title{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink);margin-top:3px;line-height:1.5}
+  .f-name{font-size:10.5px;color:var(--wgray);margin-top:4px;font-family:var(--latin);letter-spacing:.03em}
+  .fcard.lockf{background:repeating-linear-gradient(-45deg,#EDE4D2 0 10px,#E6DCC8 10px 20px)}
+  .fcard.lockf .redact{height:11px;border-radius:3px;background:#3A342B;opacity:.85;margin-top:5px}
+  /* file doc view */
+  .doc{margin:6px 16px 40px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 22px 30px;
+    box-shadow:0 8px 22px rgba(46,42,34,.12);position:relative}
+  .doc::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:6px 6px 0 0;background:var(--doc-c,var(--green))}
+  .doc-kind{font-family:var(--latin);font-size:10px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--doc-c,var(--green))}
+  .doc-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);margin-top:7px;line-height:1.55}
+  .doc-file{font-size:10px;color:var(--wgray);font-family:var(--latin);margin-top:5px;letter-spacing:.05em}
+  .doc hr{border:none;border-top:1px dashed rgba(74,54,38,.25);margin:16px 0}
+  .doc-h{font-family:var(--serif);font-size:13.5px;font-weight:700;color:var(--brown);margin:18px 0 7px}
+  .doc-t{font-size:12.5px;line-height:2.05;color:var(--ink);white-space:pre-wrap}
+  .doc-q{margin:14px 0 4px;padding:13px 15px;border-left:3px solid var(--gold);background:rgba(201,175,127,.13);font-family:var(--serif);font-size:12.5px;line-height:2.05;color:var(--brown);white-space:pre-wrap}
+  .doc-rows{margin-top:10px;border-top:1px solid var(--line)}
+  .doc-row{display:flex;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:12px}
+  .doc-row .k{width:92px;flex:none;color:var(--wgray)}
+  .doc-row .v{flex:1;color:var(--ink);line-height:1.7}
+  .doc-row .v.blank{background:repeating-linear-gradient(-45deg,rgba(74,54,38,.1) 0 6px,rgba(74,54,38,.03) 6px 12px);border-radius:4px;min-height:18px;color:var(--wgray);font-size:11px}
+  .doc-memo{margin-top:20px;padding-top:6px}
+  .doc-memo-h{font-family:var(--latin);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--wgray);margin-bottom:10px}
+  .memo{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+  .memo .mv{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;color:var(--cream)}
+  .memo .mt{flex:1;background:var(--ivory);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 13px;font-size:12px;line-height:1.95;color:var(--ink2)}
+  .memo .mt b{display:block;font-size:10px;letter-spacing:.1em;color:var(--wgray);margin-bottom:2px;font-weight:700}
+  /* special renders inside doc */
+  .sp-memo{margin:16px auto 6px;max-width:250px;background:#FFFDF6;border:1px solid var(--line);border-radius:3px;padding:26px 22px 30px;box-shadow:0 6px 16px rgba(46,42,34,.15);transform:rotate(-1.2deg)}
+  .sp-memo .lines{border-top:1px solid rgba(74,54,38,.12);height:26px}
+  .sp-memo .hand{font-family:var(--serif);font-size:17px;color:#3A3226;letter-spacing:.04em;padding:22px 0 6px;text-align:center;transform:rotate(.6deg)}
+  .sp-env{margin:16px auto 6px;max-width:270px;aspect-ratio:8/5;background:linear-gradient(180deg,#EFE6D0,#E7DCC2);border:1px solid rgba(74,54,38,.2);border-radius:5px;position:relative;box-shadow:0 6px 16px rgba(46,42,34,.15)}
+  .sp-env::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.4%,rgba(74,54,38,.25) 49.4%,rgba(74,54,38,.25) 50.6%,transparent 50.6%) top/50.5% 52% no-repeat,
+    linear-gradient(to bottom left,transparent 49.4%,rgba(74,54,38,.25) 49.4%,rgba(74,54,38,.25) 50.6%,transparent 50.6%) top right/50.5% 52% no-repeat}
+  .sp-env .tag{position:absolute;bottom:10px;left:12px;font-family:var(--latin);font-size:9px;letter-spacing:.2em;color:var(--wgray)}
+  .sp-frag{margin:16px auto 6px;width:200px;height:120px;border-radius:10px;background:linear-gradient(160deg,#2E2A24,#1E1B16);position:relative;box-shadow:inset 0 0 20px rgba(0,0,0,.5)}
+  .sp-frag .bit{position:absolute;left:50%;top:52%;width:26px;height:20px;transform:translate(-50%,-50%) rotate(14deg);background:#F2ECDB;border-radius:40% 60% 55% 45%/50% 45% 60% 50%;box-shadow:0 0 14px rgba(242,236,219,.5)}
+  .sp-frag .scale{position:absolute;bottom:8px;right:10px;font-family:var(--latin);font-size:8px;letter-spacing:.2em;color:rgba(244,237,224,.5)}
+  .sp-compare{display:flex;gap:12px;margin:16px 0 6px}
+  .sp-compare .half{flex:1;border-radius:12px;padding:14px 8px 10px;text-align:center}
+  .sp-compare .half .cap{font-family:var(--latin);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+  .sp-sign{margin:16px 0 6px;border-radius:12px;padding:18px 14px;background:linear-gradient(165deg,#4C3E2C,#3A2F22);text-align:center}
+  .sp-sign .cap{font-family:var(--latin);font-size:9px;letter-spacing:.22em;color:rgba(244,237,224,.55);text-transform:uppercase;margin-top:10px}
+  /* ---------- notes ---------- */
+  .notetabs{display:flex;gap:8px;padding:6px 20px 14px}
+  .notetab{flex:1;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--ivory);cursor:pointer;
+    font-family:var(--serif);font-size:13px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:7px}
+  .notetab .dot{width:9px;height:9px;border-radius:50%}
+  .notetab.on{background:var(--green);border-color:var(--green);color:var(--cream)}
+  .notewrap{padding:0 20px 40px;display:flex;flex-direction:column;gap:14px}
+  .note{border-radius:4px 16px 16px 16px;padding:16px 18px 14px;border:1px solid var(--line);position:relative;background:var(--ivory)}
+  .note .nd{font-family:var(--latin);font-size:10px;letter-spacing:.24em;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+  .note .nt{font-size:12.8px;line-height:2.1;color:var(--ink);white-space:pre-wrap}
+  .note-empty{padding:40px 20px;text-align:center;color:var(--wgray);font-size:12.5px;line-height:2}
+  /* ---------- search ---------- */
+  .sbarwrap{padding:8px 20px 4px;position:sticky;top:0;z-index:25;background:linear-gradient(var(--cream) 82%,rgba(244,237,224,0))}
+  .sbar{display:flex;align-items:center;gap:9px;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:11px 16px;box-shadow:0 2px 6px rgba(74,54,38,.06)}
+  .sbar input{flex:1;border:none;background:none;outline:none;font-family:var(--sans);font-size:13.5px;color:var(--ink);min-width:0}
+  .sbar input::placeholder{color:var(--wgray)}
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:20px 20px 10px}
+  .sec-h b{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
+  .sec-h span{font-family:var(--latin);font-size:9.5px;letter-spacing:.22em;color:var(--wgray);text-transform:uppercase;font-weight:700}
+  .stories{display:flex;gap:12px;overflow-x:auto;padding:2px 20px 6px;scrollbar-width:none}
+  .stories::-webkit-scrollbar{display:none}
+  .story{flex:none;width:216px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--ivory);cursor:pointer;text-align:left;padding:0}
+  .story .th{height:96px;position:relative}
+  .story .th .tag{position:absolute;left:10px;top:10px;font-family:var(--latin);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    background:rgba(20,26,20,.55);color:var(--cream);padding:4px 9px;border-radius:99px;backdrop-filter:blur(3px)}
+  .story .tx{padding:11px 13px 13px}
+  .story .tt{font-family:var(--serif);font-size:13px;font-weight:600;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .story .src{font-family:var(--latin);font-size:9.5px;letter-spacing:.08em;color:var(--wgray);margin-top:6px}
+  .trend{display:flex;flex-wrap:wrap;gap:8px;padding:2px 20px}
+  .trend .chip .n{font-family:var(--latin);font-size:10px;color:var(--gold2);margin-right:7px;font-weight:700}
+  .rec{padding:2px 20px}
+  .recrow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer}
+  .recrow .ti{flex:1;min-width:0}
+  .recrow .a{font-size:12.8px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .recrow .u{font-family:var(--latin);font-size:10px;color:var(--gold2);margin-top:2px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qlinks{display:flex;flex-wrap:wrap;gap:8px;padding:2px 20px 40px}
+  /* results */
+  .res-meta{padding:2px 22px 10px;font-size:11px;color:var(--wgray);font-family:var(--latin);letter-spacing:.05em}
+  .res{padding:0 20px 40px;display:flex;flex-direction:column;gap:12px}
+  .rescard{border:1px solid var(--line);border-radius:15px;background:var(--ivory);padding:13px 16px;cursor:pointer;text-align:left;width:100%}
+  .rescard:active{background:var(--paper)}
+  .rescard .u{font-family:var(--latin);font-size:10px;color:var(--gold2);letter-spacing:.03em;display:flex;align-items:center;gap:6px}
+  .rescard .t{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--green2);margin-top:5px;line-height:1.5}
+  .rescard .s{font-size:11.8px;color:var(--ink2);line-height:1.8;margin-top:4px}
+  .zero{padding:60px 34px;text-align:center}
+  .zero .z1{font-family:var(--serif);font-size:16px;color:var(--ink);margin-top:18px}
+  .zero .z2{font-size:12px;color:var(--wgray);margin-top:8px;line-height:1.9}
+  .zero .tries{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+  /* article */
+  .art-hero{height:170px;position:relative}
+  .art-hero .tag{position:absolute;left:20px;bottom:14px;font-family:var(--latin);font-size:9px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;background:rgba(20,26,20,.55);color:var(--cream);padding:5px 11px;border-radius:99px}
+  .art{padding:18px 24px 44px}
+  .art .src{font-family:var(--latin);font-size:10.5px;letter-spacing:.1em;color:var(--gold2);font-weight:700}
+  .art h2{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.6;color:var(--ink);margin:8px 0 4px}
+  .art .url{font-family:var(--latin);font-size:10px;color:var(--wgray);letter-spacing:.02em;word-break:break-all}
+  .art p{font-size:13px;line-height:2.15;color:var(--ink);margin-top:16px}
+  .art p.upd{border-left:3px solid var(--gold);padding:10px 14px;background:rgba(201,175,127,.12);border-radius:0 10px 10px 0;color:var(--brown)}
+  .personhead{display:flex;align-items:center;gap:15px;padding:18px 24px 0}
+  .personhead .pv{width:64px;height:64px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--cream)}
+  /* ---------- hotel site ---------- */
+  .hs-top{background:linear-gradient(180deg,#22392C,#1F3B2C);padding:16px 20px 0;color:var(--cream)}
+  .hs-brand{display:flex;align-items:center;gap:10px}
+  .hs-brand .nm{font-family:var(--latin);font-size:17px;letter-spacing:.24em;font-weight:600}
+  .hs-brand .sub{font-family:var(--latin);font-size:8px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin-top:2px}
+  .hs-nav{display:flex;gap:6px;overflow-x:auto;padding:14px 0 12px;scrollbar-width:none}
+  .hs-nav::-webkit-scrollbar{display:none}
+  .hs-nav button{flex:none;border:1px solid rgba(201,175,127,.4);background:none;color:rgba(244,237,224,.8);font-size:11px;padding:7px 13px;border-radius:999px;cursor:pointer;font-family:var(--latin);letter-spacing:.1em}
+  .hs-nav button.on{background:var(--gold);border-color:var(--gold);color:#2E2416;font-weight:700}
+  .hs-hero{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px 22px}
+  .hs-hero .ht{font-family:var(--latin);font-size:24px;letter-spacing:.14em;color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .hs-body{padding:18px 22px 44px}
+  .hs-title{font-family:var(--latin);font-size:22px;letter-spacing:.16em;color:var(--green)}
+  .hs-sub{font-family:var(--serif);font-size:13px;color:var(--brown2);margin-top:6px}
+  .hs-lead{font-size:12.8px;line-height:2.15;color:var(--ink);margin-top:12px}
+  .hs-cards{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+  .hs-card{border:1px solid var(--line);border-radius:15px;background:var(--ivory);padding:15px 17px}
+  .hs-card .h{font-family:var(--latin);font-size:13px;letter-spacing:.12em;color:var(--green);font-weight:600}
+  .hs-card .m{font-family:var(--latin);font-size:10px;color:var(--gold2);letter-spacing:.06em;margin-top:4px}
+  .hs-card .t{font-size:12.3px;line-height:2;color:var(--ink2);margin-top:6px}
+  .hs-card .gth{height:110px;border-radius:10px;margin-bottom:11px}
+  .hs-card.newcard{border-color:rgba(169,142,93,.6);box-shadow:0 0 0 3px rgba(201,175,127,.14);animation:rowGlow 2.6s ease 1}
+  .hs-note{margin-top:14px;font-size:11px;color:var(--wgray);line-height:1.9}
+  .hs-foot{padding:26px 22px 40px;text-align:center;background:var(--paper);border-top:1px solid var(--line)}
+  .hs-foot .f1{font-family:var(--latin);letter-spacing:.28em;font-size:12px;color:var(--brown)}
+  .hs-foot .f2{font-size:10px;color:var(--wgray);margin-top:8px;letter-spacing:.08em}
+  /* ---------- deduction ---------- */
+  .dedbg{min-height:100%;background:
+    radial-gradient(90% 50% at 50% 0%, rgba(201,175,127,.16), transparent 55%),
+    linear-gradient(180deg,#22392C, #1B3024 60%, #17281E)}
+  .ded-head{padding:26px 26px 8px;text-align:center}
+  .ded-eyebrow{font-family:var(--latin);font-size:10px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;font-weight:600}
+  .ded-title{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--cream);margin-top:10px}
+  .ded-lead{font-family:var(--serif);font-size:13px;line-height:2.2;color:rgba(244,237,224,.75);margin-top:14px;white-space:pre-wrap}
+  .storyblock{margin:16px 22px 0;background:rgba(244,237,224,.05);border:1px solid rgba(201,175,127,.22);border-radius:16px;padding:20px 20px;
+    font-family:var(--serif);font-size:13px;line-height:2.3;color:rgba(244,237,224,.88);white-space:pre-wrap}
+  .ded-invite{margin:22px 26px 4px;text-align:center;font-size:12.5px;line-height:2.2;color:var(--gold);font-family:var(--serif);white-space:pre-wrap}
+  .qcard{margin:16px 22px 0;background:rgba(251,247,238,.97);border-radius:18px;padding:18px 18px 14px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+  .qcard .qn{font-family:var(--latin);font-size:10px;letter-spacing:.3em;color:var(--gold2);font-weight:700}
+  .qcard .qq{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);line-height:1.7;margin:7px 0 13px}
+  .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;font-size:13px;color:var(--ink);font-family:var(--sans)}
+  .opt .rb{width:17px;height:17px;border-radius:50%;border:1.5px solid var(--wgray);flex:none;position:relative}
+  .opt.sel{border-color:var(--green);background:rgba(44,74,56,.09)}
+  .opt.sel .rb{border-color:var(--green)}
+  .opt.sel .rb::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--green)}
+  .ded-submit{margin:22px 22px 44px;display:block;width:calc(100% - 44px);padding:16px;border:none;border-radius:15px;cursor:pointer;
+    background:linear-gradient(180deg,#D6BE8E,#C9AF7F);color:#2E2416;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.14em}
+  .ded-submit:disabled{opacity:.4;cursor:default}
+  .ded-locked{padding:80px 40px;text-align:center;color:rgba(244,237,224,.7);font-size:13px;line-height:2.2;font-family:var(--serif)}
+  /* result */
+  .verdict{margin:20px 22px 0;text-align:center;background:rgba(244,237,224,.06);border:1px solid rgba(201,175,127,.4);border-radius:20px;padding:30px 22px;
+    box-shadow:0 0 40px rgba(201,175,127,.12)}
+  .verdict .sc{font-family:var(--latin);font-size:15px;letter-spacing:.2em;color:rgba(244,237,224,.7)}
+  .verdict .rk{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--gold);margin-top:10px;text-shadow:0 0 26px rgba(201,175,127,.4)}
+  .verdict .nt{font-family:var(--serif);font-size:12.5px;color:rgba(244,237,224,.8);margin-top:10px;line-height:2}
+  .qreview{margin:14px 22px 0;font-size:12px;color:rgba(244,237,224,.75);background:rgba(244,237,224,.05);border-radius:14px;padding:14px 16px;border:1px solid rgba(201,175,127,.18)}
+  .qreview .r{display:flex;gap:10px;padding:6px 0;line-height:1.8}
+  .qreview .mark{flex:none;font-family:var(--latin);font-weight:700}
+  /* ---------- resolution ---------- */
+  .resol-head{padding:34px 26px 10px;text-align:center}
+  .resol-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--cream);line-height:1.8;margin-top:12px}
+  .cluetable{margin:18px 22px 0;border:1px solid rgba(201,175,127,.25);border-radius:16px;overflow:hidden}
+  .cluerow{display:flex;gap:10px;padding:12px 15px;border-bottom:1px solid rgba(201,175,127,.14);background:rgba(244,237,224,.04);align-items:flex-start}
+  .cluerow:last-child{border-bottom:none}
+  .cluerow .cc{flex:none;width:118px;font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--gold);line-height:1.7}
+  .cluerow .cm{flex:1;font-size:11px;line-height:1.85;color:rgba(244,237,224,.82)}
+  .cluerow .cm .fd{font-family:var(--latin);font-size:9px;letter-spacing:.14em;color:rgba(201,175,127,.75);display:block;margin-bottom:2px}
+  .coasterbox{margin:22px 22px 0;text-align:center;background:rgba(244,237,224,.05);border:1px solid rgba(201,175,127,.3);border-radius:18px;padding:24px 20px}
+  .coasterbox .cap{font-family:var(--serif);font-size:12.5px;line-height:2.2;color:rgba(244,237,224,.85);white-space:pre-wrap;margin-top:14px}
+  .bagrow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:16px}
+  .bagrow .bag{aspect-ratio:3/4.1;border-radius:6px;background:linear-gradient(180deg,#EFE6D0,#E2D5B4);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(74,54,38,.15)}
+  .bagrow .bag .dl{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-family:var(--latin);font-size:6.5px;letter-spacing:.1em;color:var(--brown2)}
+  .fin{margin:34px 0 8px;text-align:center;font-family:var(--latin);letter-spacing:.4em;font-size:11px;color:var(--gold);text-transform:uppercase}
+  .resol-foot{padding:10px 22px 50px;text-align:center}
+  .ghostbtn{background:none;border:1px solid rgba(201,175,127,.45);color:var(--gold);font-family:var(--serif);font-size:13px;padding:12px 26px;border-radius:999px;cursor:pointer;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div id="device">
+  <div id="screenWrap">
+    <div id="notch"></div>
+    <div id="statusbar"></div>
+    <div id="app"></div>
+    <div id="unlockfx"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Brewlish Mystery Series 1「Hotel Lumière事件」
+   BrewPhone dayData ── 編集用データファイル
+   ------------------------------------------------------------
+   ・codes   : Brew Code → accessLevel
+   ・days    : Day一覧（タイムライン表示用）
+   ・mails   : Mail（day = unlockDay）
+   ・files   : Files（day = unlockDay / type で見た目が変わる）
+       type: case | field | record | photo | interview | report | archive
+       sections: [{h?:見出し, t?:本文, rows?:[{k,v,blank?}], q?:引用, lv?:表示最低Level}]
+       memos: [{who:'Brew'|'Rish'|'Cap'|..., t}]
+       special: memo | envelope | compare | sign | fragment
+   ・notes   : Brew / Rish / Cap の追記式ノート
+   ============================================================ */
+window.BREW_DATA = {
+
+  codes: {
+    ROOM701: 1, ENVELOPE: 2, NIGHTBAR: 3, TEA2140: 4, SALON: 5,
+    LETTER: 6, GLASSDOOR: 7, FORET12: 8, LASTCUP: 9,
+    MASTERBREW: 10 /* 制作確認用・画面には出さない */
+  },
+
+  days: [
+    { d: 1,  code: "ROOM701",   title: "自然死への違和感" },
+    { d: 2,  code: "ENVELOPE",  title: "依頼人の影" },
+    { d: 3,  code: "NIGHTBAR",  title: "ホテルの夜" },
+    { d: 4,  code: "TEA2140",   title: "記録と薬" },
+    { d: 5,  code: "SALON",     title: "サロンの男" },
+    { d: 6,  code: "LETTER",    title: "アイラの真実" },
+    { d: 7,  code: "GLASSDOOR", title: "15分の答え" },
+    { d: 8,  code: "FORET12",   title: "12年前" },
+    { d: 9,  code: "LASTCUP",   title: "最後の一杯" },
+    { d: 10, code: null,        title: "コースターの裏に、農園があった" }
+  ],
+
+  mails: [
+  { id:"m001", day:1, time:"08:12", from:"Aira Voss", subject:"調査依頼｜Oscar Laineの死について", attach:["f01","f02"],
+    body:`Brewlish探偵事務所 御中
+
+突然のご連絡、失礼いたします。
+
+私の上司である投資家、オスカー・ラインが、Hotel Lumièreの701号室で亡くなりました。
+
+ホテル側は、持病による自然死として処理しようとしています。
+医師の初期判断も、それを大きく否定するものではありません。
+
+ですが、私はどうしても納得できません。
+
+部屋は荒らされていませんでした。
+鍵も室内にありました。
+窓も閉まっていました。
+
+それでも、何かが噛み合っていないのです。
+
+チェックインの記録。
+客室に残されたメモ。
+ベッド脇に落ちていた小さな白い粒。
+そして、彼が最後に見ていたはずの窓の外。
+
+私は、何かを見落としている気がします。
+
+どうか、確認してください。
+彼の死が本当に自然死だったのかを。
+
+アイラ・ヴォス` },
+
+  { id:"m002", day:1, time:"08:26", from:"Noël / Front Desk", subject:"宿泊記録の共有｜701号室", attach:["f03","f04"],
+    body:`Brewlish探偵事務所 御中
+
+アイラ様より共有許可をいただきましたので、
+オスカー・ライン様の宿泊記録の一部をお送りします。
+
+現時点で確認できている範囲では、
+客室に外部から無理に侵入された形跡はありません。
+
+ただし、チェックイン時の記録に一部確認が必要な箇所があります。
+詳細は添付のチェックイン記録をご確認ください。
+
+Noël
+Hotel Lumière Front Desk` },
+
+  { id:"m003", day:2, time:"10:47", from:"Brew / Brewlish探偵事務所", subject:"Day.2 調査メモ｜依頼人について", attach:["f06","f07"],
+    body:`共有する。
+
+今朝、アイラ・ヴォスに話を聞いた。
+記録を添付する。
+
+気になった点は3つ。
+
+1. 「21時頃に内線で」と言いかけて、止めた。
+2. バッグの中の封筒。「仕事の書類です」——答えが早すぎた。
+3. 手帳の前日の欄に「E.F.」。共有された予定表では、その欄が空白だった。
+
+隠してることと、殺したことは、別だ。
+ただ、確認は必要だと思う。
+
+Brew` },
+
+  { id:"m004", day:2, time:"13:15", from:"Aira Voss", subject:"予定表の共有", attach:["f05","f08"],
+    body:`Brewlish探偵事務所 御中
+
+お約束していた、ラインの当日の予定表をお送りします。
+
+一部、個人的な予定は省かせていただきました。
+ご了承ください。
+
+それから、今朝はうまくお話しできず、申し訳ありませんでした。
+
+ひとつだけ、お伝えさせてください。
+
+あのメモは、遺書ではありません。
+それだけは、確かです。
+
+理由は——いまは、言えません。
+
+アイラ・ヴォス` },
+
+  { id:"m005", day:3, time:"09:30", from:"Brew / Brewlish探偵事務所", subject:"Day.3 調査メモ｜15分の空白について", attach:["f09","f10"],
+    body:`共有する。
+
+昨夜、フロントのノエルに話を聞いた。記録を添付する。
+
+15分の空白について、新しい情報があった。
+
+・VIP対応の手続き
+・そして、ライン本人の希望で「館内案内」をした
+・案内先に、中庭が含まれていた
+・ラインは、ガラス温室を「長く」見ていたという
+
+リッシュは、ノエルを疑っている。
+理由は分かる。15分、二人きりだった。
+
+だが、私が気になっているのは別のことだ。
+
+なぜラインは、夜の中庭を、長く見ていたのか。
+そして、なぜ701号室からは、中庭がよく見えるのか。
+
+Brew` },
+
+  { id:"m006", day:3, time:"11:05", from:"Noël / Front Desk", subject:"館内のご案内について", attach:["f11"],
+    body:`Brewlish探偵事務所 御中
+
+昨夜のご質問について、補足いたします。
+
+ライン様は、チェックインの際、館内の案内をご希望されました。
+VIPのお客様には、ご希望に応じて館内をご案内しております。
+
+その際、中庭にもお立ち寄りになりました。
+ガラス温室をご覧になっていたのを覚えています。
+
+温室内はスタッフ管理区域のため、
+外から眺めていただく形になりました。
+
+なお、ライン様は夜、一度だけ内線をご利用になっています。
+用件までは、フロントでは把握しておりません。
+
+Noël
+Hotel Lumière Front Desk` },
+
+  { id:"m007", day:4, time:"09:12", from:"Brew / Brewlish探偵事務所", subject:"Day.4 調査メモ｜\u201c自然な答え\u201dを疑う", attach:["f12","f13"],
+    body:`共有する。
+
+二つ、届いた。添付する。
+
+1. 当夜のルームサービス記録。
+　21:40に、飲み物を一杯注文していた。
+　ずっと"用件不明"だった内線は、これだ。ごく普通のことだ。
+
+2. 白いかけらの鑑定結果。
+　ラインの持病薬の一部と一致した。
+
+これで、絵は「自殺」に大きく傾く。
+薬、メモ、資産整理、寝る前の一杯——すべてが同じ方向を指す。
+
+だが、二つ引っかかる。
+
+・かけらは"ごく少量"。過量服薬にしては、薬が残りすぎている。
+・その一杯を、誰がどこで用意したのか、記録にない。
+
+いちばん自然な答えほど、一度疑う。
+
+Brew` },
+
+  { id:"m008", day:4, time:"14:40", from:"Aira Voss", subject:"ラインの持病について", attach:[],
+    body:`Brewlish探偵事務所 御中
+
+ラインの持病について、お伝えします。
+
+ラインは、心臓に持病があり、毎日決まった薬を服用していました。
+飲み忘れることは、ほとんどありませんでした。
+
+几帳面な人でしたから、量を間違えることも、
+まして、わざと多く飲むようなことも、考えにくいです。
+
+……自殺ではないか、と疑われているのは、分かっています。
+
+でも、あの人は、自分で終わらせるような人ではありません。
+
+むしろ——何かを、始めようとしていた気がします。
+
+うまく言えず、すみません。
+
+アイラ・ヴォス` },
+
+  { id:"m009", day:5, time:"10:20", from:"Brew / Brewlish探偵事務所", subject:"Day.5 調査メモ｜動機を探す", attach:["f14","f15"],
+    body:`共有する。
+
+死因が薬の"量"でないなら、誰かの意図を疑う必要がある。
+そのためには、動機だ。
+
+ラインが表舞台にいた頃、非公開の投資家サロンに出ていた。
+そこに、長い付き合いの人物がいた。
+
+マルコ・シュタイン。企業買収のコンサルタント。
+資料を添付する。
+
+・ラインとは"実務のパートナー"
+・近年、関係が悪化していたという噂
+・ラインの事業整理をめぐって、もめていた目撃情報
+
+動機という点では、いまのところ最も濃い。
+
+ただ、動機があることと、手を下したことは、別だ。
+そこを混同しないように進める。
+
+夜、バーにも寄った。バーテンダーのエルという人に話を聞いた。
+穏やかで、ラインをよく見ていた印象。記録に残す。
+
+Brew` },
+
+  { id:"m010", day:5, time:"16:05", from:"Aira Voss", subject:"サロンのことで", attach:[],
+    body:`Brewlish探偵事務所 御中
+
+マルコ・シュタインの名前が出たとのこと、
+お伝えしておくべきことがあります。
+
+マルコとラインは、長い付き合いでした。
+かつては、多くの仕事を一緒に進めていました。
+
+ですが、ここ最近、二人の関係は、明らかに冷えていました。
+
+理由は、私にも、すべては分かりません。
+
+ただ、ラインは最近、こう言っていました。
+
+「昔のことを、そろそろ、きちんとしなければ」
+
+それが何を指すのか、私は聞けませんでした。
+
+アイラ・ヴォス` },
+
+  { id:"m011", day:6, time:"11:30", from:"Brew / Brewlish探偵事務所", subject:"Day.6 調査メモ｜封筒の中身", attach:["f16","f17"],
+    body:`共有する。
+
+アイラ・ヴォスが、封筒を渡してきた。中身を確認した。
+
+結論から言う。アイラは、犯人ではない。
+
+封筒の中身は、ラインの手書き文書。
+過去のある取引について、公に証言するための準備文書だった。
+
+・「もう終わりにしたい」＝命ではなく、長い沈黙を終わらせる意味
+・アイラは元・法務系の仕事。証言書類の作成を手伝っていた
+・彼女が隠していたのは、罪ではなく、この証言計画
+
+疑いは晴れた。だが、大きなものが見えた。
+
+ラインは、昔の取引を"公にしようとしていた"。
+それで困る人物がいる。
+
+マルコ・シュタイン。動機は、これではっきりした。
+
+残るのは「できたか」。当夜、マルコがラインにどう近づけたか。
+あの一杯に、誰が手を触れられたか。ここを詰める。
+
+Brew` },
+
+  { id:"m012", day:6, time:"15:20", from:"Aira Voss", subject:"お詫びと、お願い", attach:[],
+    body:`Brewlish探偵事務所 御中
+
+今日は、ようやくお話しできて、少し楽になりました。
+
+これまで、隠していて、申し訳ありませんでした。
+
+ラインは、昔の取引について、証言する覚悟を決めていました。
+それが、どれほど自分を追い込むことになっても。
+
+私は、それを支えたかった。
+だから、書類を預かり、誰にも渡さないようにしていました。
+
+……もし、ラインの死が、その証言と関係しているのなら。
+
+私は、最後まで、知りたいです。
+彼が、何のために、覚悟を決めたのかを。
+
+どうか、お願いします。
+
+アイラ・ヴォス` },
+
+  { id:"m013", day:7, time:"10:00", from:"Brew / Brewlish探偵事務所", subject:"Day.7 調査メモ｜15分の答えと、二つの模様", attach:["f18","f19"],
+    body:`共有する。二つ、進展があった。添付する。
+
+一つ。マルコは、当夜ホテルにいた形跡がない。
+動機は最も濃いが、機会が噛み合わない。
+
+二つ。だから最初の15分に戻った。
+ノエルの証言で、ラインが温室の木を見て
+「あの木はどこから来たのか」と尋ねていたことが分かった。
+そして温室管理記録を確認すると、その木だけ、仕入れ先の欄が空欄だった。
+他の植物はすべて記載がある。
+これは「書き忘れ」ではなく「書かなかった」と見るべきだ。
+
+木の鉢に、模様の刻まれたプレートがあった。
+そして——以前バーで撮った写真の隅に写っていたコースターに、
+よく似た模様があった。
+
+二つの、別の場所。同じ模様。
+偶然かどうかは、まだ決めない。
+だが、この模様を両方に置ける人物がいるはずだ。
+
+Brew` },
+
+  { id:"m014", day:7, time:"13:40", from:"Noël / Front Desk", subject:"ノエルより、補足", attach:[],
+    body:`Brewlish探偵事務所 御中
+
+温室の木について、覚えていることをお伝えします。
+
+ライン様は、あの木を見て、はっきりと表情を変えられました。
+ただ景色を眺める、という様子ではありませんでした。
+何か、思い当たることがある——そんな面持ちでした。
+
+木の仕入れ先については、私も以前から不思議に思っていました。
+他の植物には記録があるのに、あの木だけ、
+どこから来たのか、誰も知らないのです。
+
+手入れは、スタッフの誰かが、丁寧にしているようですが。
+
+Noël` },
+
+  { id:"m015", day:8, time:"09:40", from:"Brew / Brewlish探偵事務所", subject:"Day.8 調査メモ｜Forêtという名前", attach:["f20","f21"],
+    body:`共有する。模様の正体が分かった。添付する。
+
+コースターと温室の木のプレートの模様は、
+Forêt農園の入口看板と同じものだった。
+
+Forêtはフランス語で「森」。
+十二年前、家族経営のForêt農園が、ある買収で人手に渡り、消えている。
+一族の名は、フォレスト家。Forest。Forêtと同じ、「森」の意味。
+
+バーのエルの名は、エル・フォレスト。消えた農園の、家族だ。
+そして、その農園を潰した買収に、ラインは出資者として関わっていた。
+
+温室の木は、Forêtから持ち込まれた最後の一本。
+仕入れ先が書けなかったのは、書けばエルにたどりつくからだ。
+
+動機は、これ以上なく揃った。だが、動機だけだ。
+当夜、エルはバー、ラインは部屋。二人は会っていない。
+どうやってラインを死なせたのか——鍵は、21:40の一杯。明日、確かめる。
+
+Brew` },
+
+  { id:"m016", day:8, time:"22:10", from:"Aira Voss", subject:"（件名なし）", attach:[],
+    body:`Brewlish探偵事務所 御中
+
+夜分に失礼します。
+
+先ほど、皆さんがForêt農園を調べていると聞きました。
+
+……お伝えしていなかったことがあります。
+
+ラインは、最後の数ヶ月、Forêtという言葉を、時々口にしていました。
+私は、取引先の名前か何かだと思っていました。
+
+でも、あるとき、こう言ったんです。
+
+「あのとき、止められたはずだった」と。
+
+誰を、何から止めるのか、私には分かりませんでした。
+
+今なら、少し、分かる気がします。
+
+ラインは、誰かに、償おうとしていたのかもしれません。
+
+アイラ・ヴォス` },
+
+  { id:"m017", day:9, time:"09:15", from:"Brew / Brewlish探偵事務所", subject:"Day.9 調査メモ｜一杯の正体", attach:["f22","f23"],
+    body:`共有する。21:40の一杯の正体が分かった。添付する。
+
+当夜、701号室へ運ばれた夜の飲み物は、バーで用意された。担当はエル。
+ラインが毎晩頼んでいた特製のハーブティーだ。
+
+ラインは心臓の持病薬を几帳面に飲んでいた。
+ある種の成分は、この薬と一緒にとると薬が効きすぎ、
+持病のある人には危険になる。
+特製ブレンドに、その成分を持つものが混ぜられていた。
+
+これで、白いかけらの意味も変わる。
+あれは過量服薬の証拠ではない。いつも通り薬を飲んだ証拠だ。
+ラインはいつも通りの夜を過ごし、いつも通りでない一杯と出会った。
+
+マルコには動機がある。だが当夜ホテルにいない。一杯に触れられない。
+あの特製ブレンドを作れたのは、毎晩ラインの一杯を用意していたエルだけだ。
+動機・機会・方法、すべてエルにそろった。
+
+だが、まだ「なぜあの夜か」が残る。明日、エルに会う。
+
+Brew` },
+
+  { id:"m018", day:9, time:"18:30", from:"Aira Voss", subject:"ラインのこと", attach:[],
+    body:`Brewlish探偵事務所 御中
+
+もし、エルという人が関わっているのなら、
+ひとつだけ、伝えておきたいことがあります。
+
+ラインは、最後の頃、こう言っていました。
+
+「会って、謝りたい人がいる。
+許してもらえるとは思わない。それでも、話さなければならない」と。
+
+私は、それが誰なのか、聞けませんでした。
+
+でも、もし、その相手が——あの人だったのなら。
+
+ラインは、その人に、会いに行くつもりだったんです。
+証言よりも、先に。
+
+それだけは、知っておいてください。
+
+アイラ・ヴォス` }
+  ],
+
+  files: [
+  { id:"f01", day:1, type:"case", name:"victim_profile_day1.pdf", title:"Victim Profile",
+    sections:[
+      { rows:[
+        {k:"氏名",v:"オスカー・ライン"},{k:"英字表記",v:"Oscar Laine"},{k:"年齢",v:"57歳"},
+        {k:"職業",v:"投資家"},{k:"宿泊先",v:"Hotel Lumière 701号室"},{k:"予約区分",v:"VIP"},
+        {k:"発見時刻",v:"翌朝 5:45"},{k:"発見者",v:"清掃スタッフ"},{k:"現時点の扱い",v:"持病による自然死"},
+        {k:"同伴者",v:"なし"},{k:"秘書",v:"アイラ・ヴォス"},{k:"秘書の宿泊",v:"別室"} ]},
+      { h:"補足", t:`・Hotel Lumièreの常連客
+・当日は15:00到着予定
+・18:00にレストラン予約あり
+・死亡前夜、普段より口数が少なかったとの証言あり` },
+      { t:"・心臓に持病あり。毎日、決まった薬を服用（几帳面に管理）", lv:4 },
+      { h:"アイラ証言", q:`「ラインは持病を抱えていました。
+ですから、自然死と言われれば、そうなのかもしれません。
+でも……あの人は、あの日の夜、何かを終わらせようとしていました」` }
+    ], memos:[] },
+
+  { id:"f02", day:1, type:"field", name:"room701_field_note.pdf", title:"701号室 現場メモ",
+    sections:[
+      { h:"部屋の状態", t:`・荒らされた形跡なし
+・窓は閉まっていた
+・鍵は室内にあった
+・争った跡なし
+・ベッド周辺に大きな乱れなし` },
+      { h:"確認されたもの", t:`・サイドテーブルの水入りグラス
+・小さな薬ケース
+・メモ帳
+・ベッド脇の白い粒
+・窓の外に見える中庭のガラス温室` },
+      { h:"白い粒について", t:`現時点では正体不明。
+薬のかけら、砂糖、壁材、清掃時の残留物など、複数の可能性あり。` },
+      { h:"現場メモ", t:`・部屋そのものは整っている
+・無理な侵入の痕跡は見つかっていない
+・ただし、残されたものが少なすぎる` }
+    ], memos:[{who:"Brew",t:"「まだ意味を決めない。」"}] },
+
+  { id:"f03", day:1, type:"record", name:"checkin_record_701.pdf", title:"Check-in Record",
+    sections:[
+      { rows:[
+        {k:"宿泊者名",v:"Oscar Laine"},{k:"部屋番号",v:"701"},{k:"予約区分",v:"VIP"},
+        {k:"到着予定",v:"15:00"},{k:"フロント受付",v:"15:02"},{k:"ルームキー発行",v:"15:17"},
+        {k:"荷物搬入",v:"15:20"},{k:"担当",v:"Noël"} ]},
+      { h:"備考", t:`・本人確認済み
+・同伴者なし
+・秘書は別室にて待機
+・夕食は18:00にレストラン予約済み` },
+      { h:"確認事項", t:`受付からルームキー発行まで15分の空白あり。
+現時点では、記入ミス・VIP対応・本人確認追加手続きなど複数の可能性あり。` }
+    ],
+    memos:[
+      {who:"Rish",t:"「15分も空いてる。誰かがその間に部屋へ入った？」"},
+      {who:"Cap",t:"「荷物は15:20。鍵のあとに運ばれてる。」"},
+      {who:"Brew",t:"「ズレはある。でも、ズレが事件とは限らない。」"}] },
+
+  { id:"f04", day:1, type:"photo", name:"memo_photo_day1.jpg", title:"客室メモ帳の写真", special:"memo",
+    sections:[
+      { t:"客室メモ帳より抜粋。" },
+      { h:"補足", t:`・メモ帳は机の上に置かれていた
+・前後のページに破れはない
+・筆跡はライン本人のものと思われる
+・この一文が何を指すのかは不明` },
+      { h:"考えられる可能性", t:`・自殺を示す言葉
+・仕事上の交渉についての言葉
+・誰かへのメッセージ
+・単なる独り言` }
+    ],
+    memos:[
+      {who:"Rish",t:"「遺書っぽく見える。でも、これだけだと決めきれない。」"},
+      {who:"Brew",t:"「一文だけで意味を決めるのは危ない。」"}] },
+
+  { id:"f05", day:2, type:"record", name:"laine_schedule.pdf", title:"Oscar Laine 当日予定表（アイラ・ヴォス提供）",
+    sections:[
+      { h:"【前日】", rows:[ {k:"予定", v:"", blank:true} ], t:"（この欄は提供時に省略されています）" },
+      { h:"【当日】", rows:[
+        {k:"15:00",v:"Hotel Lumière 到着予定"},{k:"15:02",v:"フロント受付"},
+        {k:"18:00",v:"レストランにて夕食（1名）"},{k:"19:40頃",v:"客室（701）へ戻る"},
+        {k:"21:00頃",v:"内線を使用（用件：記録なし）"},{k:"以降",v:"外出の記録なし"},
+        {k:"翌 5:45",v:"清掃スタッフにより発見"} ]}
+    ],
+    memos:[
+      {who:"Cap",t:"「手帳には前日の欄に何か書いてあった。共有された予定表では、そこだけが空白。省かれた\u201c個人的な予定\u201d＝ E.F. ？」"},
+      {who:"Rish",t:"「21時の内線、『時間の確認』って言ってたけど、用件が記録に残ってないのは変じゃない？」"},
+      {who:"Brew",t:"「省かれた欄があること自体が、情報だ。」"}] },
+
+  { id:"f06", day:2, type:"interview", name:"aira_interview_day2.pdf", title:"聞き込み記録｜Aira Voss（Day.2 午前・ラウンジ）",
+    sections:[
+      { h:"Q. 夕食後のラインの行動は？", t:`A. 「お部屋に戻られました。21時頃に一度、内線で——いえ、なんでもありません」
+→ 言い直しあり。以降「時間の確認」と説明。` },
+      { h:"Q. 「何かを終わらせようとしていた」とは？", t:`A. 「……分かりません。ただ、そう感じただけです」
+→ 回答まで長い沈黙。` },
+      { h:"Q. バッグの封筒について", t:`A. 「仕事の書類です」
+→ 即答。バッグをすぐに閉じる。` },
+      { h:"その他の観察", t:`・目の下に疲労。睡眠不足の可能性
+・去り際「メモのこと、遺書だと決めないでください」
+・根拠を尋ねると無回答` }
+    ],
+    memos:[{who:"Rish",t:"「隠してる。それは間違いない。でも、遺書って言われた時、ちょっと泣きそうな顔してた。」"}] },
+
+  { id:"f07", day:2, type:"photo", name:"envelope_photo_day2.jpg", title:"資料写真｜封筒（アイラ・ヴォスのバッグ内）", special:"envelope",
+    sections:[
+      { t:`・厚みあり。紙の束と推定（10枚以上か）
+・封は閉じられている
+・宛名の記載は確認できず
+・市販の事務用封筒ではなく、やや上質な紙` },
+      { h:"考えられる可能性", t:`・業務上の契約書類
+・私的な手紙
+・何かの記録の写し
+・現時点では判断材料が不足` }
+    ],
+    memos:[
+      {who:"Cap",t:"「\u201c仕事の書類\u201dなら、隠す必要ある？」"},
+      {who:"Brew",t:"「中身より先に、\u201c隠した\u201dという事実を覚えておく。」"}] },
+
+  { id:"f08", day:2, type:"report", name:"memo_analysis_day2.pdf", title:"検討メモ｜客室メモ帳「もう終わりにしたい」",
+    sections:[
+      { rows:[
+        {k:"筆跡",v:"ライン本人の筆跡と一致"},{k:"筆記具",v:"客室備え付けのペンと推定"},
+        {k:"記入時期",v:"死亡当夜と推定"},{k:"筆圧",v:"やや強い"},
+        {k:"状態",v:"ページの中央。ペンは横にきちんと置かれていた。前後のページに破れ・下書きなし"} ]},
+      { h:"検討", t:`・遺書と断定できる要素：なし（宛名・署名・具体的言及なし）
+・遺書と否定できる要素：なし` }
+    ],
+    memos:[
+      {who:"Brew",t:"「置き方が丁寧すぎる。\u201c見せるために置いた\u201dようにも見える。だとしたら——誰に？」"},
+      {who:"Rish",t:"「アイラさんは\u201c遺書じゃない\u201dって言い切った。なんで言い切れるんだろう。」"}] },
+
+  { id:"f09", day:3, type:"interview", name:"noel_interview_day3.pdf", title:"聞き込み記録｜Noël（Day.3 夜・フロント）",
+    sections:[
+      { h:"Q. 15分の空白について", t:`A. 「VIP対応の手続きに加え、ライン様のご希望で館内をご案内しました」
+案内先：ラウンジ、レストラン、中庭` },
+      { h:"Q. 中庭では？", t:`A. 「ガラス温室の方を、しばらくご覧になっていました。
+長いな、と思うくらいには」` },
+      { h:"Q. 温室の中には入った？", t:`A. 「いいえ。温室内はスタッフ管理区域です。外からご覧いただきました」` },
+      { h:"Q. その後は？", t:`A. 「お部屋へご案内し、私はフロントに戻りました」` },
+      { h:"観察", t:`・受け答えは丁寧。動揺は見られない
+・「長く見ていた」という証言は、こちらが尋ねる前から具体的だった` }
+    ],
+    memos:[
+      {who:"Rish",t:"「15分、二人きり。あやしい。でも、聞いてないことまでスラスラ話す。隠す気がないのか、隠すのが上手いのか。」"},
+      {who:"Brew",t:"「注目すべきは\u201c二人きり\u201dより、\u201cラインが温室を長く見ていた\u201d方だ。」"}] },
+
+  { id:"f10", day:3, type:"report", name:"timeline_night_day3.pdf", title:"現場メモ｜事件当夜の時系列（暫定）",
+    sections:[
+      { rows:[
+        {k:"15:02",v:"フロント受付"},
+        {k:"15:02–15:17",v:"VIP手続き＋館内案内（ラウンジ／レストラン／中庭）※中庭でガラス温室を「長く」見ていた（ノエル証言）"},
+        {k:"15:17",v:"ルームキー発行"},{k:"15:20",v:"荷物搬入"},
+        {k:"18:00",v:"レストランにて夕食（1名）"},{k:"19:40頃",v:"客室へ戻る"},
+        {k:"21:00頃",v:"内線を使用（用件不明）"},{k:"以降",v:"外出の記録なし"},{k:"翌5:45",v:"発見"} ]}
+    ],
+    memos:[
+      {who:"Cap",t:"「21時の内線、用件が\u201c不明\u201dのまま。アイラさんも言いかけてやめてた。何を頼んだんだろう。」"},
+      {who:"Brew",t:"「15分は\u201c埋まった\u201d。侵入ではなく、案内だった。残る謎は、内線と——中庭を長く見た理由。」"}] },
+
+  { id:"f11", day:3, type:"record", name:"facility_map_day3.pdf", title:"館内マップ（フロント提供）",
+    sections:[
+      { t:`・中庭は建物の内側。客室棟とレストラン棟の間
+・ガラス温室は中庭の最奥（スタッフ管理区域）
+・上層階の客室（7F）は、中庭を見下ろす向き
+・Bar Lumièreは、ロビー奥の廊下の先
+・701号室は7F。窓は中庭側` }
+    ],
+    memos:[{who:"Cap",t:"「701号室の窓＝中庭側＝温室が見える向き。偶然？ それとも、この部屋だったから見えた？」"}] },
+
+  { id:"f12", day:4, type:"record", name:"room_service_log_day4.pdf", title:"Room Service Log（当夜）",
+    sections:[
+      { rows:[
+        {k:"21:40",v:"Room 701 より注文"},{k:"内容",v:"温かい飲み物 一杯"},
+        {k:"配膳",v:"21:52 完了"},{k:"下膳",v:"翌朝（時刻の記録なし）"},{k:"担当",v:"（夜間担当）"} ]},
+      { h:"備考", t:`・注文は内線経由
+・特記事項なし` }
+    ],
+    memos:[
+      {who:"Cap",t:"「\u201c温かい飲み物\u201dとしか書いてない。何を、誰が用意したかは、この記録じゃ分からない。」"},
+      {who:"Rish",t:"「言いかけてやめてた内線、これだったのか。……なんだ、普通じゃん。」"},
+      {who:"Brew",t:"「普通の記録ほど、書かれていない部分に意味がある。\u201c何を\u201d\u201c誰が\u201dが空欄だ。」"}] },
+
+  { id:"f13", day:4, type:"report", name:"fragment_report_day4.pdf", title:"鑑定結果｜ベッド脇の白いかけら", special:"fragment",
+    sections:[
+      { rows:[
+        {k:"対象",v:"Room 701 ベッド脇で採取された白色の破片"},
+        {k:"結果",v:"ライン氏の持病薬（心臓の持病用・製品名は伏す）の一部と一致"},
+        {k:"数量",v:"ごく少量（1錠に満たない量）"},
+        {k:"状態",v:"欠けた断片。粉砕された様子はない"} ]},
+      { h:"考察", t:`・薬を落とした際に欠けた可能性
+・服用時にこぼれた可能性
+・「過量服薬」を示すには、量が少なすぎる
+・薬ケース内の残量は、ほぼ通常どおり` }
+    ],
+    memos:[
+      {who:"Cap",t:"「たくさん飲んだなら、もっと減ってるはず。でも、残ってる。」"},
+      {who:"Brew",t:"「このかけらは、\u201c飲みすぎた証拠\u201dにはならない。むしろ、\u201c普段どおり飲んだ\u201dことの証拠かもしれない。——だとしたら、死因は薬の量じゃない。」"}] },
+
+  { id:"f14", day:5, type:"case", name:"marco_stein_day5.pdf", title:"関係者プロフィール：Marco Stein",
+    sections:[
+      { rows:[
+        {k:"氏名",v:"Marco Stein（マルコ・シュタイン）"},
+        {k:"職業",v:"企業買収コンサルタント（M&Aアドバイザー）"},
+        {k:"関係",v:"オスカー・ラインの長年の実務パートナー"} ]},
+      { h:"背景", t:`・非公開投資家サロンの常連
+・ラインと組んで、多くの案件に関わってきた
+・近年、二人の関係が悪化しているとの証言複数
+・ラインの事業整理・資産整理をめぐる対立が原因か` },
+      { h:"目撃情報", t:`・数週間前、ホテルのラウンジで二人が口論していたのを見た者がいる
+・「昔の話」「今さら」といった言葉が漏れ聞こえたという` }
+    ],
+    memos:[
+      {who:"Rish",t:"「動機、じゅうぶんじゃない？ 関係悪化＋もめごと＋買収のプロ。」"},
+      {who:"Cap",t:"「口論の\u201c昔の話\u201dって、なんだろう。アイラさんも\u201c昔のこと\u201dって言ってた。」"},
+      {who:"Brew",t:"「動機は濃い。だが、当夜マルコがホテルにいた記録は、まだない。\u201cできたか\u201dを、動機とは別に確かめる。」"}] },
+
+  { id:"f15", day:5, type:"interview", name:"bar_interview_day5.pdf", title:"聞き込み記録｜El（Day.5 夜・Bar Lumière）",
+    sections:[
+      { t:"対象：Bar Lumière バーテンダー／エル" },
+      { h:"Q. ラインを知っているか", t:`A. 「存じています。何度かいらしていました。
+いつも同じ席で、同じものを召し上がって」` },
+      { h:"Q. 最近の様子は", t:`A. 「以前より、疲れて見えました。
+何か重いものを、抱えているような」` },
+      { h:"Q. 事件当夜、バーには？", t:`A. 「ライン様は、当夜はお見えになっていません」` },
+      { h:"観察", t:`・穏やか。丁寧。ラインをよく見ていた印象
+・受け答えに不自然な点は見られない` }
+    ],
+    memos:[{who:"Brew",t:"（私的メモ・未共有）「帰り際、温室の木の話をしたとき、手が一瞬止まった。気のせいかもしれない。——ただ、\u201c気のせい\u201dを、まだ消さないでおく。」"}] },
+
+  { id:"f16", day:6, type:"report", name:"statement_draft_day6.pdf", title:"資料｜ライン手書き文書（アイラ・ヴォス提供）※要約",
+    sections:[
+      { rows:[{k:"種類",v:"証言のための準備文書（手書き・下書き）"}] },
+      { h:"内容の概要", t:`・過去に自身が関わった、ある取引についての記録
+・その取引に、不当な点があったことを認める趣旨
+・関係者の名は、この下書き段階では伏せられている（イニシャルのみ散見）
+・末尾に「きちんと、話す」との書き込み` },
+      { h:"判明した点", t:`・「もう終わりにしたい」は、証言によって長年の沈黙を終える意味と整合
+・ラインは、自らの名誉が傷つくことを承知で証言する意思を持っていた` }
+    ],
+    memos:[
+      {who:"Cap",t:"「関係者はイニシャルだけ。読める範囲に、いくつか。……前に手帳で見た二文字も、この中にある気がする。」"},
+      {who:"Brew",t:"「証言の\u201c意思\u201dは分かった。だが\u201c中身\u201dは、まだ伏せられている。誰の、どんな取引か。そこに、動機の全部がある。」"}] },
+
+  { id:"f17", day:6, type:"interview", name:"aira_confession_day6.pdf", title:"聞き込み記録｜Aira Voss（Day.6・ラウンジ）",
+    sections:[
+      { t:`・封筒を自ら開示
+・封筒の中身＝ラインの証言準備文書
+・「隠していたのは犯行ではなく、証言計画」と説明
+・秘書就任前は法務系の仕事。証言書類の作成を補助していた` },
+      { h:"証言", q:`「ラインは、昔の取引を、きちんと証言しようとしていました。
+自分の名前が傷ついても、人が離れても、話すつもりでした」
+
+「『もう終わりにしたい』は、命の話ではありません。
+長いあいだ黙っていたことを、終わりにしたかったんです」` },
+      { h:"観察", t:`・態度は一貫。感情の揺れはあるが、供述に矛盾なし
+・これまでの\u201c隠しごと\u201dが、すべて証言計画で説明できる` }
+    ],
+    memos:[
+      {who:"Rish",t:"「疑って、ごめんなさいって思った。隠してた理由が、こんなに真っ直ぐだなんて。」"},
+      {who:"Brew",t:"「アイラ説は消えた。だが調査は消去では終わらない。残ったものを見る。」"}] },
+
+  { id:"f18", day:7, type:"record", name:"greenhouse_log_day7.pdf", title:"資料｜温室管理記録（一部）",
+    sections:[
+      { t:"記録項目：植物名／搬入日／仕入れ先／管理担当" },
+      { rows:[
+        {k:"観葉植物A",v:"搬入先の記載あり"},
+        {k:"観葉植物B",v:"搬入先の記載あり"},
+        {k:"季節の花",v:"搬入先の記載あり"},
+        {k:"（鉢植えの木）",v:"搬入日の記載あり／仕入れ先＝空欄／管理担当＝記載なし（「随時」）",blank:true} ]},
+      { h:"備考", t:`木は温室の中央に置かれ、他の植物とは扱いが異なる。
+水やり・手入れの頻度が高い。` }
+    ],
+    memos:[
+      {who:"Cap",t:"「他はぜんぶ仕入れ先が書いてある。この木だけ空欄。しかも、手入れがいちばん丁寧。」"},
+      {who:"Rish",t:"「大事にされてる木。でも、どこから来たかは秘密。変なの。」"},
+      {who:"Brew",t:"「\u201c書かなかった\u201dのは、書けば分かってしまうからだ。この木の出所が、誰かを指す。」"}] },
+
+  { id:"f19", day:7, type:"photo", name:"pattern_compare_day7.jpg", title:"資料写真｜二つの模様の比較", special:"compare",
+    sections:[
+      { h:"所見", t:`・二つの模様は、線の構成・角度が酷似
+・同一のデザインを元にしている可能性が高い
+・模様が何を表すか（ロゴ・紋章・看板等）は現時点で不明` }
+    ],
+    memos:[
+      {who:"Cap",t:"「別々の場所にある、同じ模様。木のそばと、バーのカウンター。」"},
+      {who:"Rish",t:"「この模様、なんの形だろう。建物っぽくも見えるし……門、みたいな?」"},
+      {who:"Brew",t:"「模様の\u201c意味\u201dが分かれば、これがどこから来たか分かる。まだ、そこに手が届かない。あと一歩。」"}] },
+
+  { id:"f20", day:8, type:"archive", name:"foret_farm_day8.pdf", title:"資料｜Forêt農園について（十二年前の記録より）", special:"sign",
+    sections:[
+      { t:`・家族経営のコーヒー農園。質の高い豆で一部に知られた
+・十二年前、ある買収により経営権が移り、その後、廃園
+・一族：フォレスト家
+・買収には複数の出資者・実務者が関与。出資者の一人にオスカー・ラインの名
+・入口には木製の看板。デザインは「森」を象った模様
+（※コースター・温室プレートと一致）` }
+    ],
+    memos:[
+      {who:"Cap",t:"「農園の看板の模様＝コースターの模様＝温室の木のプレート。ぜんぶ、同じ。」"},
+      {who:"Brew",t:"「Forêt＝森。フォレスト家＝Forest＝森。El Forest。名前が、ずっと答えを言っていた。」"}] },
+
+  { id:"f21", day:8, type:"case", name:"el_forest_day8.pdf", title:"資料｜El Forest（エル・フォレスト）",
+    sections:[
+      { t:`・Bar Lumière バーテンダー
+・フォレスト家の縁者と見られる（Forêt農園の一族）
+・農園廃園後の経緯は記録に乏しい
+・現在、Hotel Lumièreに勤務。温室の木の手入れに関わっている可能性` },
+      { h:"関連", t:`・温室の木＝Forêt農園から持ち込まれた可能性が高い（搬入元が空欄なのはこのため）
+・ラインは当該農園買収の出資者` }
+    ],
+    memos:[
+      {who:"Rish",t:"「毎朝、あの木に水をやってた。家族を潰した男が泊まるホテルで。どんな気持ちだったんだろう。」"},
+      {who:"Brew",t:"「動機は完璧だ。完璧すぎる。だが、機会がまだ空白だ。エルはどうやって、部屋のラインに手を届かせた?」"}] },
+
+  { id:"f22", day:9, type:"report", name:"last_cup_day9.pdf", title:"資料｜当夜の飲み物について",
+    sections:[
+      { t:`・21:40、701号室より夜の飲み物を注文
+・当夜分はバーで用意。担当：エル
+・内容：特製ハーブティー（眠りを助けるブレンドとして常連に提供）
+・ラインは滞在中、毎晩この一杯を頼んでいた` },
+      { h:"持病薬との関係", t:`・ラインは心臓の持病薬を毎日服用（几帳面に管理）
+・ある成分は、この薬と併用すると薬の作用が過剰になり得る。
+　持病のある者には少量でも危険
+・当夜の特製ブレンドに、その成分を含むものが加えられていた形跡` }
+    ],
+    memos:[
+      {who:"Cap",t:"「毎晩の一杯。ラインが信じて飲んでた一杯。それが。」"},
+      {who:"Brew",t:"「手段は\u201c組み合わせ\u201d。お茶単体でも、薬単体でも、何も起きない。二つが出会ったときだけ。だから、誰も毒とは気づかなかった。」"}] },
+
+  { id:"f23", day:9, type:"report", name:"fragment_reconsidered_day9.pdf", title:"資料｜白いかけら・再考", special:"fragment",
+    sections:[
+      { h:"Day.4鑑定の再検討", t:`・かけらはラインの持病薬の一部。ごく少量
+・当初「過量服薬（自殺）の可能性」を検討したが、量が少なく、薬ケースの残量も通常どおり
+・結論：過量服薬の証拠ではない。むしろ「いつも通り、通常量を服用した」ことと整合` },
+      { h:"意味", t:`・ラインは自殺していない
+・ラインは薬を飲みすぎてもいない
+・死因は、通常服用した薬と、一杯の飲み物の「組み合わせ」` }
+    ],
+    memos:[
+      {who:"Brew",t:"「白いかけらは、最初から、ずっと言っていた。『これは、いつも通りの夜だった』と。私たちが、意味を決めるのが、遅かっただけだ。」"}] }
+  ],
+
+  notes: {
+    brew: [
+      { day:1, t:`まだ意味を決めない。
+
+白い粒。
+メモ帳。
+チェックイン記録のズレ。
+窓の外の温室。
+
+どれも、今は小さい。
+
+でも、小さいものから順番に見る。` },
+      { day:2, t:`隠すことと、殺すことは、別。
+
+メモは「見せるため」に置かれていた気がする。
+だとしたら、誰に見せるつもりだった？
+
+21時頃の内線。誰に、何を。
+
+決めないことと、忘れることは、違う。` },
+      { day:3, t:`15分は埋まった。侵入じゃない。案内だ。
+
+でも、埋まって初めて見えた謎がある。
+
+・なぜラインは夜の中庭を"長く"見ていたのか
+・なぜ701号室から、中庭がよく見えるのか
+
+いちばん怪しい人より、
+いちばん静かな景色を見た方がいい。` },
+      { day:4, t:`いちばん自然な答えは「自殺」。
+だからこそ、一度だけ疑う。
+
+薬のかけらは"少し"しかなかった。
+過量服薬にしては、薬が残りすぎている。
+
+死因が薬の"量"じゃないとしたら——
+死因は、何と、組み合わさった？
+
+そして、あの一杯を、誰が用意した？` },
+      { day:5, t:`動機は、マルコにある。濃い。
+でも「できたか」は、まだ確かめてない。
+
+動機のある人を追うほど、
+"できた人"を、見落とす。
+
+——今日、バーで、手が一瞬止まった人がいた。
+たぶん、意味はない。
+
+でも、まだ消さない。` },
+      { day:6, t:`アイラは、犯人ではなかった。
+一つ消えた。でも、大きなものが見えた。
+
+ラインは、昔の取引を証言しようとしていた。
+「もう終わりにしたい」は、そういう意味だった。
+
+証言で困る人。——マルコ。
+動機は、はっきりした。
+
+残るのは、できたか。
+あの一杯に、誰が手を触れられたか。` },
+      { day:7, t:`マルコは動機はある。でも当夜、ここにいなかった。
+動機と機会が、噛み合わない。
+
+だから15分に戻った。
+ラインは温室の木に反応していた。
+「あの木はどこから来たのか」と。
+
+そして、その木の出所は、記録から消されていた。
+
+木のプレートと、バーのコースター。同じ模様。
+——この模様を両方に置ける人が、いる。
+
+まだ、名前は言わない。模様の意味が分かってからだ。` },
+      { day:8, t:`名前が、最初から答えだった。El Forest。Forêt。森。
+
+エルは、消えた農園の家族。
+ラインは、その農園を潰した買収の出資者。
+温室の木は、故郷の最後の一本。
+
+動機は揃った。でも、動機だけだ。
+当夜、二人は会っていない。
+
+鍵は、21:40の一杯。あれが、どこから来たのか。` },
+      { day:9, t:`手段は「組み合わせ」だった。
+お茶単体でも、薬単体でも、何も起きない。
+二つが出会ったときだけ、静かな凶器になる。
+
+だから、誰も毒と気づかなかった。
+
+あの一杯を作れたのは、エルだけ。
+動機・機会・方法、そろった。
+
+でも、まだ「なぜ、あの夜」が残る。
+ラインは、エルに会って、謝るつもりだった。
+その前に、あの夜が来た。` }
+    ],
+    rish: [
+      { day:1, t:`アイラさん、何か隠してそう。
+
+「何か変なんです」って言い方、
+本当に何も分かってない人の言い方なのかな。
+
+あと、メモ帳の
+「もう終わりにしたい」
+は、やっぱり遺書っぽく見える。
+
+でもブリューは、まだ決めるなって顔してた。` },
+      { day:2, t:`アイラさん、絶対なにか隠してる！
+
+・言いかけてやめた「内線」
+・封筒（即答で「仕事の書類」）
+・手帳の「E.F.」
+・予定表は前日だけ空白
+
+クロっぽい……って言いたいけど、
+
+「遺書だと決めないでください」って言った時、
+ちょっと泣きそうな顔してた。
+
+犯人って、あんな顔するのかな。` },
+      { day:3, t:`ノエルさん、あやしい！
+
+15分、ラインと二人きり。
+中庭がどうとか、聞いてないのにスラスラ話すし。
+
+……でもブリューは、ノエルじゃないって顔してた。
+
+「今いちばん引っかかってるのは、ノエルじゃない」
+
+じゃあ何なの。教えてよ。` },
+      { day:4, t:`一瞬、自殺で決まりかと思った。
+
+薬、メモ、資産整理、寝る前の一杯。
+ぜんぶ揃ってる。
+
+でも、カプが言った。
+「たくさん飲んだなら、もっと減ってるはず」
+
+……たしかに。
+
+アイラさんも言ってた。
+「始めようとしていた気がする」って。
+
+終わらせる、じゃなくて、始める。` },
+      { day:5, t:`犯人、マルコで決まりでしょ！
+
+・ラインと長い付き合い
+・最近、関係が悪化
+・事業整理でもめてた
+・しかも買収のプロ
+
+動機、ありすぎ。
+
+バーのエルさんは、いい人だったな。
+ラインのこと、ちゃんと見てた感じがした。
+ああいう人が近くにいたら、ラインも救われただろうに。` },
+      { day:6, t:`アイラさんを、ずっと疑ってた。
+封筒も、内線も、E.F.も。
+
+ぜんぶ、証言を守るためだった。
+
+……外れた。でもブリューは「外れるのも調査」って。
+
+そして今、いちばん怪しいのはマルコ。
+証言されたら、いちばん困る人。
+
+犯人、近づいてきた気がする。` },
+      { day:7, t:`ノエルさんは、もうシロでいいと思う。正直に話してくれたし。
+マルコは動機ばっちりなのに、その夜いなかった。どういうこと?
+
+そして、あの模様。
+温室の木と、バーのコースターに、同じやつ。
+
+なんの形だろう。門?入口?
+なんか、見覚えある気もするんだよね……気のせいかな。` },
+      { day:8, t:`エルさんが、犯人かもしれない。信じたくないけど。
+
+あんなに穏やかで、ラインのことを心配そうに話してた人が。
+
+……でも、あの木。
+毎朝、水をやってた。家族を潰した男の、すぐ下で。
+
+あれは、優しさじゃなくて——ずっと消えない、何かだったのかな。
+
+動機は分かった。でも、どうやって?会ってもないのに。` },
+      { day:9, t:`エルさんだった。信じたくなかったけど。
+
+毎晩の一杯に、成分を混ぜてた。
+ラインの薬のことを、知ってて。
+
+……でも、ラインは、エルさんに会って謝るつもりだったって。
+許してもらえるとは思わない、でも話さなきゃって。
+
+すれ違ってる。ひどく、すれ違ってる。
+
+明日、エルさんに会う。
+何を言えばいいのか、わからない。` }
+    ],
+    cap: [
+      { day:1, t:`今日見つけたもの。
+
+・白いかけら
+・水のグラス
+・薬ケース
+・メモ帳
+・温室
+・コーヒーの木
+・15分のズレ
+
+白いかけらは、粉じゃなくて、たぶん何かの破片。
+
+温室の中の木、少しだけ気になる。` },
+      { day:2, t:`今日、テーブルの下から見えたもの。
+
+・封筒。厚さは紙10枚ぶんくらい
+・手帳の前日の欄に「E.F.」
+・E.F.の文字は、他の予定より小さく書かれてた
+
+小さく書くのは、
+たぶん、誰にも見られたくないとき。
+
+でも、消さずに書いてはある。
+忘れちゃいけない予定、ってことだと思う。` },
+      { day:3, t:`気になってること。
+
+・21時の内線。用件が、どこにも記録されてない
+・アイラさんも、内線のこと言いかけてやめた
+・701号室の窓は、中庭側。温室が見える向き
+
+ラインは、部屋からも温室が見えたはず。
+夜、それを見てたのかな。
+
+なんで、そんなに気になったんだろう。` },
+      { day:4, t:`21:40。飲み物を一杯。
+
+記録に書いてあるのは、それだけ。
+
+書いてないこと：
+・何の飲み物か
+・誰が用意したか
+・どこで淹れたか
+
+普通の一杯なら、気にしない。
+
+でも、この事件で"普通"は、
+まだ一回も、普通じゃなかった。` },
+      { day:5, t:`今日のひっかかり。
+
+・マルコとラインの口論、「昔の話」
+・アイラさんも「昔のこと」って言ってた
+・ラインの言葉「昔のことを、きちんとしなきゃ」
+
+"昔"って、いつ?
+何があったんだろう。
+
+あと、バーのカウンターに、コースターがあった。
+……別に、普通のことだけど。なんとなく、覚えとく。` },
+      { day:6, t:`封筒の中の下書き、関係者はイニシャルだけだった。
+
+その中に、前に手帳で見た二文字が、あった気がする。
+
+E.F.
+
+でも、E.F.が誰かは、まだ分からない。
+
+証言の"中身"が分かれば、
+誰が困るか、ぜんぶ見えるはず。
+
+まだ、そこには手が届かない。` },
+      { day:7, t:`今日いちばんの発見。
+木の仕入れ先が、空欄だった。他はぜんぶ書いてあるのに。
+
+しかも、その木がいちばん丁寧に手入れされてる。
+大事な木。でも、どこから来たかは秘密。
+
+それって、「言いたくない場所」から来たってこと?
+
+あと、模様。木とコースター、両方にあった。
+この二つを結ぶ人が、たぶん犯人。` },
+      { day:8, t:`名前の一致に、鳥肌が立った。
+Forêt＝Forest＝森。エル・フォレスト。
+
+ずっと、目の前にあった。
+
+動機はもう、疑いようがない。
+でも、ブリューが言うとおり、機会が空白。
+
+エルはバー。ラインは部屋。会ってない。
+残ってるのは、あの一杯だけ。21:40。
+
+誰が、あれを用意した?明日、分かる気がする。` },
+      { day:9, t:`白いかけら。最初から、答えを言ってた。
+「いつも通りの夜だった」って。
+
+ぼくらが、意味を決めるのが遅かっただけ。
+
+お茶と薬。どっちも、それだけなら何もない。
+二つが出会っただけ。
+
+いちばん静かな殺し方。
+いちばん、悲しい殺し方かもしれない。` }
+    ]
+  }
+};
+
+</script>
+<script>
+/* ============================================================
+   BrewPhone ── BrewSearch / Hotel Site データ
+   ・motif   : Forêt看板モチーフ（全箇所で同一SVGパスを参照）
+   ・articles: 記事・人物ページ（kind: article | person）
+   ・searchIndex: {kw[], lv, results[]}  lv = unlockDay
+       result kind: article | person | hotel | file | special
+   ・trending / topStories / recent : accessLevelごとに変化
+   ・hotel   : Hotel Lumière 公式サイト 11ページ
+   ============================================================ */
+window.BREW_WEB = {
+
+  /* ---- Forêt 看板モチーフ（同一パスを全所で使用） ---- */
+  motif: [
+    "M24 98 V46 Q24 26 44 26 H76 Q96 26 96 46 V98",
+    "M14 98 H106",
+    "M60 12 L65 17 L60 22 L55 17 Z",
+    "M47 72 L60 46 L73 72",
+    "M50 86 L60 64 L70 86",
+    "M60 86 V94",
+    "M30 80 L38 62 L46 80",
+    "M38 80 V90",
+    "M74 80 L82 62 L90 80",
+    "M82 80 V90"
+  ],
+  signFrame: [
+    "M30 16 H470 Q484 16 484 30 V170 Q484 184 470 184 H30 Q16 184 16 170 V30 Q16 16 30 16 Z",
+    "M62 92 L70 100 L62 108 L54 100 Z",
+    "M438 92 L446 100 L438 108 L430 100 Z"
+  ],
+  bagTiles: ["0 0 100 100","100 0 100 100","200 0 100 100","300 0 100 100","400 0 100 100",
+             "0 100 100 100","100 100 100 100","200 100 100 100","300 100 100 100","400 100 100 100"],
+
+  thumbs: {
+    night:  "radial-gradient(60% 42% at 70% 66%, rgba(201,175,127,.5), transparent 62%), linear-gradient(165deg,#151F26,#22392F 55%,#3A3226)",
+    courtyard: "radial-gradient(50% 45% at 50% 60%, rgba(214,196,150,.45), transparent 65%), linear-gradient(170deg,#2C3E33,#5A6B50)",
+    green:  "radial-gradient(45% 40% at 55% 55%, rgba(230,218,180,.5), transparent 60%), linear-gradient(160deg,#39503F,#77855F)",
+    salon:  "linear-gradient(155deg,#4A3E30,#7A6A50 60%,#A08B66)",
+    paper:  "linear-gradient(170deg,#F1E7CF,#E2D5B4)",
+    bar:    "radial-gradient(55% 45% at 50% 42%, rgba(222,183,110,.55), transparent 65%), linear-gradient(165deg,#2A211A,#4A3626)",
+    farm:   "linear-gradient(168deg,#3E4A33,#6B6E45 55%,#9A8A5A)",
+    fair:   "linear-gradient(160deg,#5A4632,#8A7248)",
+    morning:"linear-gradient(165deg,#D9CDB0,#B9AE8C 60%,#8A8168)",
+    lobby:  "radial-gradient(60% 50% at 50% 30%, rgba(226,196,138,.5), transparent 62%), linear-gradient(170deg,#3A3126,#5C4C38)"
+  },
+
+  /* ---- 記事・人物ページ ---- */
+  articles: {
+    news1: { kind:"article", tag:"Breaking", source:"Lumière Daily News", url:"brewsearch.news/lumiere-daily/oscar-laine-death", thumb:"night",
+      title:"著名投資家オスカー・ライン氏、滞在先ホテルで急逝",
+      paras:[
+        "著名投資家オスカー・ライン氏が、Hotel Lumière滞在中に亡くなっていたことが関係者への取材で分かった。",
+        "ライン氏は国内外の企業投資、ホテル事業、地方再生案件などに関わってきた投資家として知られる。",
+        "ホテル側は詳細なコメントを控えているが、現時点では持病による自然死の可能性が高いと見られている。",
+        "関係者によると、客室に大きく荒らされた形跡は確認されていないという。",
+        "今後、関係者への確認が進められる見込み。"] },
+    news2: { kind:"article", tag:"Travel", source:"Lumière Lifestyle", url:"brewsearch.news/lifestyle/hotel-lumiere-stay", thumb:"courtyard",
+      title:"Hotel Lumière、丘の上の静かな滞在先として再注目",
+      paras:[
+        "街の喧騒から少し離れた丘の上に佇むHotel Lumièreが、静かな滞在先として再注目されている。",
+        "館内には客室、レストラン、バー、中庭があり、クラシックな内装と落ち着いた照明が特徴。",
+        "中庭の奥には小さなガラス温室があり、季節の植物を楽しめる空間として紹介されている。",
+        "宿泊者の中には、夜の中庭を眺めながら過ごす時間を目的に訪れる人も多い。"] },
+    news3: { kind:"article", tag:"Business", source:"Business Archive", url:"brewsearch.news/business/private-investment-salon", thumb:"salon",
+      title:"非公開投資家サロン、今年も市内複数会場で開催へ",
+      paras:[
+        "国内外の投資家や経営者が集まる非公開サロンが、今年も市内複数会場で開催される見込みだ。",
+        "主催者側は参加者名を公開していないが、例年、ホテルや会員制ラウンジなどを利用した小規模な会合が中心となる。",
+        "関係者によると、今年も複数の投資家グループが非公開での意見交換を予定しているという。",
+        "会場や参加者の詳細は、招待者のみに通知される。"] },
+    news4: { kind:"article", tag:"Culture", source:"BrewSearch General", url:"brewsearch.general/culture/glass-greenhouse-hotel", thumb:"green",
+      title:"ガラス温室のあるホテルが人気　写真映えだけではない魅力",
+      paras:[
+        "ホテルの中庭に設けられた小型のガラス温室が、宿泊客の注目を集めている。",
+        "温室は植物の管理だけでなく、景観演出としても利用されることが多い。",
+        "夜間には館内の灯りがガラスに反射し、昼間とは異なる静かな雰囲気を生む。",
+        "ただし、多くのホテルでは温室内を管理区域としており、宿泊客の立ち入りを制限している場合がある。"] },
+    assets: { kind:"article", tag:"Business", source:"BrewSearch Business", url:"brewsearch.news/business/laine-assets", thumb:"paper",
+      title:"ライン氏、近年は事業縮小と資産整理を進めていたか",
+      paras:[
+        "投資家オスカー・ライン氏が、近年、保有事業の一部売却や資産の整理を進めていたことが、複数の関係者への取材で分かった。",
+        "ライン氏は表舞台に出る機会を減らしており、一部では「引退の準備ではないか」との見方も出ていた。",
+        "整理の理由について、本人が語ることはなかったという。"] },
+    career: { kind:"article", tag:"People", source:"BrewSearch People", url:"brewsearch.people/aira-voss-career", thumb:"paper",
+      title:"Aira Voss｜経歴",
+      paras:[
+        "アイラ・ヴォスは、オスカー・ラインの秘書に就く以前、法律関連の事務所に勤務していたとされる。",
+        "契約書類の作成、記録の管理、関係者との連絡調整に長け、ラインからの信頼は厚かったという。",
+        "秘書としての在籍は約5年。"] },
+    salonrel: { kind:"article", tag:"Business", source:"BrewSearch Business", url:"brewsearch.business/salon-relations", thumb:"salon",
+      title:"投資家サロンをめぐる人間関係（アーカイブ）",
+      paras:[
+        "非公開サロンでは、長年のパートナー同士が、案件や方針をめぐって対立することも少なくないとされる。",
+        "参加者の多くは互いの事業に深く関わっており、関係の変化が外部に伝わることは稀である。"] },
+    health: { kind:"article", tag:"Health", source:"BrewSearch General", url:"brewsearch.general/health/heart-medication", thumb:"paper",
+      title:"心臓の持病と日常管理について（一般）",
+      paras:[
+        "心臓の持病では、決まった薬を毎日服用することが多い。",
+        "服用の時間と量を一定に保つことが大切とされ、自己判断での増減は推奨されない。",
+        "体調や生活の変化があった場合は、かかりつけの専門家に相談することが望ましい。"] },
+    law: { kind:"article", tag:"Law", source:"BrewSearch General", url:"brewsearch.general/law/testimony", thumb:"paper",
+      title:"証言・内部告発とは（一般）",
+      paras:[
+        "過去の取引や不正について、関係者本人が公に証言することを指す場合がある。",
+        "証言には準備資料の整理や記録の裏付けが必要とされ、長い時間をかけて行われることが多い。",
+        "証言者は、自身の立場や名誉を失うこともある。それでも行われる証言には、相応の理由がある。"] },
+    marcorel: { kind:"article", tag:"Business", source:"BrewSearch People", url:"brewsearch.people/marco-stein-relations", thumb:"salon",
+      title:"Marco Stein｜ラインとの関係(アーカイブ)",
+      paras:[
+        "マルコ・シュタインは、オスカー・ラインの長年の実務パートナーとして知られる。",
+        "近年の両者の対立は『過去の案件』をめぐるものだったとの見方がある。",
+        "その案件が何を指すのかは、公にされていない。"] },
+    foret: { kind:"article", tag:"Archive", source:"BrewSearch Archive", url:"brewsearch.archive/foret-farm", thumb:"farm", sign:true,
+      title:"Forêt農園｜かつてのコーヒー農園（アーカイブ）",
+      paras:[
+        "Forêt（フランス語で「森」）は、家族経営のコーヒー農園として、質の高い豆で一部に知られていた。",
+        "十二年前、ある買収により経営権が移り、その後まもなく廃園となった。",
+        "買収には複数の出資者と実務者が関与したとされる。",
+        "一族「フォレスト家」のその後については、記録が乏しい。"] },
+    interaction: { kind:"article", tag:"Health", source:"BrewSearch General", url:"brewsearch.general/health/interaction", thumb:"paper",
+      title:"一部の成分と薬の飲み合わせについて（一般）",
+      paras:[
+        "ある種の成分は、特定の薬と一緒にとると、薬の作用に影響することがある。",
+        "食品や飲み物に含まれる成分でも、薬との組み合わせによっては注意が必要とされる場合がある。",
+        "持病のある人は、日々の飲食について、かかりつけの専門家に相談することが望ましい。"] },
+    ending: { kind:"article", tag:"Breaking", source:"Lumière Daily News", url:"brewsearch.news/lumiere-daily/case-conclusion", thumb:"night",
+      title:"Hotel Lumière事件、関係者の関与が判明",
+      paras:[
+        "投資家オスカー・ライン氏の死について、ホテル関係者の関与が明らかになった。",
+        "当初は持病による自然死と見られていたが、調査の結果、状況が改められたという。",
+        "詳細は捜査関係者のみが把握しており、公表されていない。",
+        "Hotel Lumièreは「静かな滞在の場を守り続ける」とコメントしている。"] },
+
+    p_oscar: { kind:"person", tag:"People", source:"BrewSearch People", url:"brewsearch.people/oscar-laine", thumb:"salon",
+      title:"Oscar Laine｜投資家プロフィール",
+      paras:[
+        "氏名：Oscar Laine（オスカー・ライン）／57歳／投資家。",
+        "国内外の企業投資、ホテル事業、地方再生案件に関与。",
+        "近年は表舞台に出る機会が減っていたが、一部の非公開投資家サロンには継続参加。",
+        "Hotel LumièreをVIP予約で利用することがあった。"] },
+    p_aira: { kind:"person", tag:"People", source:"BrewSearch People", url:"brewsearch.people/aira-voss", thumb:"paper",
+      title:"Aira Voss｜秘書",
+      paras:[
+        "オスカー・ラインの秘書。スケジュール管理、書類整理、外部連絡を担当。",
+        "表に出ることは少ないが、ラインの移動予定や滞在先との連絡を管理。",
+        "Hotel Lumière滞在時にも別室で待機していた記録がある。"],
+      extraParas:[{lv:6, t:"（更新）秘書就任前は法律関連の事務所に勤務。契約書類の作成や証言資料の整理に携わっていたとされる。"}] },
+    p_noel: { kind:"person", tag:"People", source:"BrewSearch People", url:"brewsearch.people/noel-front-desk", thumb:"lobby",
+      title:"Noël｜Hotel Lumière Front Desk",
+      paras:[
+        "Hotel Lumièreのフロント担当。チェックイン、宿泊記録の管理、館内案内、VIP予約時の確認手続き。",
+        "VIP予約の客には通常と異なる確認対応を行う場合がある。"] },
+    p_marco: { kind:"person", tag:"People", source:"BrewSearch People", url:"brewsearch.people/marco-stein", thumb:"salon",
+      title:"Marco Stein｜企業買収コンサルタント",
+      paras:[
+        "企業買収を専門とするコンサルタント。",
+        "非公開投資家サロンの常連で、オスカー・ラインとは長年、実務のパートナーとして多くの案件に関わってきた。",
+        "近年は、両者の関係が冷えていたとの見方もある。理由は公にされていない。"] },
+    p_elforest: { kind:"person", tag:"People", source:"BrewSearch People", url:"brewsearch.people/el-forest", thumb:"bar",
+      title:"El Forest｜Bar Lumière",
+      paras:[
+        "Hotel Lumièreのバーテンダー。夜のラウンジで宿泊者にドリンクを提供している。",
+        "フォレスト家の縁者と見られる（Forêt農園の一族）。",
+        "農園廃園後の経緯については、記録が乏しい。"] }
+  },
+
+  /* ---- 検索インデックス（ホワイトリスト方式） ---- */
+  searchIndex: [
+    { kw:["oscar laine","オスカー・ライン","オスカーライン","laine","ライン","オスカー"], lv:1,
+      results:[ {kind:"article",id:"news1"}, {kind:"person",id:"p_oscar"},
+        {kind:"file",id:"f03",title:"701号室 宿泊記録",url:"brewphone.files/checkin_record_701",snip:"チェックイン記録。受付からルームキー発行まで15分の空白あり。"} ] },
+    { kw:["oscar laine","オスカー・ライン","laine","ライン"], lv:2, results:[ {kind:"article",id:"assets"} ] },
+    { kw:["hotel lumière","hotel lumiere","ホテル・リュミエール","リュミエール","lumière","lumiere","ホテル"], lv:1,
+      results:[ {kind:"hotel",page:"home",title:"Hotel Lumière｜Official Site",url:"hotellumiere.site",snip:"静寂と灯りに包まれる、丘の上のホテル。"},
+        {kind:"hotel",page:"courtyard",title:"Courtyard｜Hotel Lumière",url:"hotellumiere.site/courtyard",snip:"建物の中心に広がる小さな中庭と、奥のガラス温室。"},
+        {kind:"article",id:"news2"} ] },
+    { kw:["room 701","room701","701","701号室"], lv:1,
+      results:[ {kind:"hotel",page:"rooms",title:"Suite Room｜Hotel Lumière",url:"hotellumiere.site/rooms/suite",snip:"上層階に位置するVIP向けスイート。中庭を見下ろす大きな窓。"},
+        {kind:"file",id:"f03",title:"701号室 宿泊記録",url:"brewphone.files/checkin_record_701",snip:"チェックイン記録。15:02受付／15:17ルームキー発行。"} ] },
+    { kw:["greenhouse","温室","ガラス温室","glass greenhouse"], lv:1,
+      results:[ {kind:"hotel",page:"courtyard",title:"Courtyard｜Glass Greenhouse",url:"hotellumiere.site/courtyard",snip:"中庭の奥にある小さなガラス温室。スタッフ管理区域。"},
+        {kind:"article",id:"news4"},
+        {kind:"hotel",page:"gallery",title:"Gallery｜Glass Greenhouse",url:"hotellumiere.site/gallery",snip:"夜、館内の灯りを反射するガラス温室。"} ] },
+    { kw:["中庭","courtyard"], lv:1,
+      results:[ {kind:"hotel",page:"courtyard",title:"Courtyard｜Hotel Lumière",url:"hotellumiere.site/courtyard",snip:"季節の植物とやわらかな光が、滞在の時間に穏やかな余白をつくります。"} ] },
+    { kw:["aira voss","アイラ・ヴォス","アイラ","voss","ヴォス"], lv:1, results:[ {kind:"person",id:"p_aira"} ] },
+    { kw:["aira voss","アイラ・ヴォス","アイラ","秘書","secretary"], lv:2, results:[ {kind:"article",id:"career"} ] },
+    { kw:["noël","noel","ノエル","front desk","フロント"], lv:1, results:[ {kind:"person",id:"p_noel"} ] },
+    { kw:["private investment salon","投資家サロン","サロン","salon"], lv:1, results:[ {kind:"article",id:"news3"} ] },
+    { kw:["投資家サロン","サロン","salon","salon members"], lv:5, results:[ {kind:"article",id:"salonrel"} ] },
+
+    { kw:["e.f.","e.f","ef","ｅ.ｆ.","ｅｆ"], lv:2, results:[ {kind:"special",id:"ef"} ] },
+    { kw:["schedule","スケジュール","予定表"], lv:2,
+      results:[ {kind:"file",id:"f05",title:"Oscar Laine 当日予定表",url:"brewphone.files/laine_schedule",snip:"アイラ・ヴォス提供。前日の欄は省略されている。"} ] },
+    { kw:["資産整理","assets","事業整理","資産"], lv:2, results:[ {kind:"article",id:"assets"} ] },
+
+    { kw:["bar lumière","bar lumiere","バー・リュミエール","バー","bar"], lv:3,
+      results:[ {kind:"hotel",page:"bar",title:"Bar Lumière｜Hotel Lumière 公式",url:"hotellumiere.site/bar",snip:"夜にだけ灯る、宿泊者のためのラウンジバー。季節のドリンクを用意。"} ] },
+    { kw:["bartender","バーテンダー"], lv:3,
+      results:[ {kind:"hotel",page:"staff",title:"Bar｜Hotel Lumière スタッフ部門",url:"hotellumiere.site/staff",snip:"夜のラウンジサービスを担当します。"} ] },
+    { kw:["garden care","温室管理","植物管理"], lv:3,
+      results:[ {kind:"hotel",page:"staff",title:"Garden Care｜Hotel Lumière スタッフ部門",url:"hotellumiere.site/staff",snip:"中庭と温室の植物管理を担当。温室内はスタッフのみ立ち入り可能。"} ] },
+    { kw:["facility map","館内マップ","マップ","館内図"], lv:3,
+      results:[ {kind:"file",id:"f11",title:"館内マップ（フロント提供）",url:"brewphone.files/facility_map",snip:"中庭は建物の内側。701号室の窓は中庭側。"} ] },
+    { kw:["内線","internal call"], lv:3,
+      results:[ {kind:"file",id:"f10",title:"事件当夜の時系列（暫定）",url:"brewphone.files/timeline_night",snip:"21:00頃 内線を使用（用件不明）。"} ] },
+
+    { kw:["room service","ルームサービス"], lv:4,
+      results:[ {kind:"file",id:"f12",title:"Room Service Log（当夜）",url:"brewphone.files/room_service_log",snip:"21:40 Room 701より注文。温かい飲み物 一杯。"},
+        {kind:"hotel",page:"dining",title:"Room Service｜Hotel Lumière",url:"hotellumiere.site/dining",snip:"客室での飲食のご注文を承っています。夜間は内線にて対応。"} ] },
+    { kw:["herbal tea","ハーブティー"], lv:4,
+      results:[ {kind:"hotel",page:"bar",title:"Seasonal Drinks｜Bar Lumière",url:"hotellumiere.site/bar",snip:"季節に合わせたドリンクを提供。ノンアルコールのハーブティーなども用意している。"} ] },
+    { kw:["medication","持病薬","薬","持病"], lv:4, results:[ {kind:"article",id:"health"} ] },
+    { kw:["白いかけら","かけら","white fragment","白い粒"], lv:4,
+      results:[ {kind:"file",id:"f13",title:"鑑定結果｜ベッド脇の白いかけら",url:"brewphone.files/fragment_report",snip:"持病薬の一部と一致。数量はごく少量。"} ] },
+
+    { kw:["marco stein","マルコ・シュタイン","マルコ","marco","シュタイン","stein"], lv:5, results:[ {kind:"person",id:"p_marco"} ] },
+    { kw:["marco stein","マルコ・シュタイン","マルコ","marco"], lv:6, results:[ {kind:"article",id:"marcorel"} ] },
+    { kw:["el","エル"], lv:5,
+      results:[ {kind:"hotel",page:"staff",title:"Bar Lumière｜スタッフ",url:"hotellumiere.site/staff",snip:"Bar Lumièreのバーテンダー。夜のラウンジで宿泊者にドリンクを提供している。"} ] },
+
+    { kw:["envelope","封筒"], lv:6,
+      results:[ {kind:"file",id:"f16",title:"ライン手書き文書（要約）",url:"brewphone.files/statement_draft",snip:"証言のための準備文書。関係者はイニシャルのみ。"} ] },
+    { kw:["testimony","証言","内部告発"], lv:6, results:[ {kind:"article",id:"law"} ] },
+    { kw:["acquisition","買収"], lv:6, results:[ {kind:"article",id:"law"}, {kind:"article",id:"marcorel"} ] },
+    { kw:["過去の取引","昔の取引","過去の案件"], lv:6, results:[ {kind:"article",id:"marcorel"} ] },
+
+    { kw:["coaster","コースター"], lv:7,
+      results:[ {kind:"hotel",page:"bar",title:"Bar Lumière｜備品について",url:"hotellumiere.site/bar",snip:"Bar Lumièreでは、ドリンクに合わせてコースターを使用している。デザインの詳細は公開されていない。"} ] },
+    { kw:["coaster","コースター"], lv:8, results:[ {kind:"article",id:"foret"} ] },
+    { kw:["greenhouse log","温室管理記録","管理記録","搬入記録","仕入れ先","plant supplier"], lv:7,
+      results:[ {kind:"file",id:"f18",title:"温室管理記録（一部）",url:"brewphone.files/greenhouse_log",snip:"（鉢植えの木）仕入れ先＝空欄。他の植物には記載あり。"} ] },
+    { kw:["模様","pattern","シンボル","マーク"], lv:7, results:[ {kind:"special",id:"pattern"} ] },
+    { kw:["温室の木","木","コーヒーの木","tree"], lv:7,
+      results:[ {kind:"file",id:"f18",title:"温室管理記録（一部）",url:"brewphone.files/greenhouse_log",snip:"木は温室の中央に置かれ、他の植物とは扱いが異なる。"} ] },
+    { kw:["温室の木","コーヒーの木"], lv:8, results:[ {kind:"article",id:"foret"} ] },
+
+    { kw:["forêt","foret","フォレ","forêt農園","フォレ農園","農園","farm","コーヒー農園"], lv:8,
+      results:[ {kind:"article",id:"foret"},
+        {kind:"hotel",page:"pastevents",title:"Forêt農園 コーヒーフェア（過去開催）",url:"hotellumiere.site/past-events",snip:"かつて、Forêt農園のコーヒーを提供する催しを開催しました。"} ] },
+    { kw:["coffee fair","コーヒーフェア","フェア"], lv:8,
+      results:[ {kind:"hotel",page:"pastevents",title:"Forêt農園 コーヒーフェア（過去開催）",url:"hotellumiere.site/past-events",snip:"農園の豆の香りとともに、静かな午後をお楽しみいただきました。"} ] },
+    { kw:["el forest","エル・フォレスト","エルフォレスト","フォレスト家","フォレスト","forest"], lv:8,
+      results:[ {kind:"person",id:"p_elforest"}, {kind:"article",id:"foret"} ] },
+    { kw:["el","エル"], lv:8, results:[ {kind:"person",id:"p_elforest"} ] },
+    { kw:["12年前","十二年前","12 years","twelve years"], lv:8, results:[ {kind:"article",id:"foret"} ] },
+
+    { kw:["grapefruit","グレープフルーツ","citrus","柑橘","相互作用","飲み合わせ"], lv:9, results:[ {kind:"article",id:"interaction"} ] },
+    { kw:["特製ブレンド","特製","blend","ブレンド"], lv:9,
+      results:[ {kind:"file",id:"f22",title:"当夜の飲み物について",url:"brewphone.files/last_cup",snip:"当夜分はバーで用意。担当：エル。特製ハーブティー。"} ] },
+    { kw:["herbal tea","ハーブティー"], lv:9,
+      results:[ {kind:"file",id:"f22",title:"当夜の飲み物について",url:"brewphone.files/last_cup",snip:"眠りを助けるブレンドとして常連に提供されていた。"} ] },
+    { kw:["21:40","2140","21:40の一杯","last cup","最後の一杯"], lv:9,
+      results:[ {kind:"file",id:"f22",title:"当夜の飲み物について",url:"brewphone.files/last_cup",snip:"21:40、701号室より夜の飲み物を注文。"},
+        {kind:"file",id:"f12",title:"Room Service Log（当夜）",url:"brewphone.files/room_service_log",snip:"配膳 21:52 完了。"} ] },
+    { kw:["白いかけら","かけら"], lv:9,
+      results:[ {kind:"file",id:"f23",title:"白いかけら・再考",url:"brewphone.files/fragment_reconsidered",snip:"過量服薬の証拠ではない。通常量の服用と整合。"} ] },
+    { kw:["witness"], lv:9, results:[ {kind:"article",id:"law"} ] },
+
+    { kw:["事件の結末","結末","series 1","シリーズ1","hotel lumière事件","事件"], lv:10, results:[ {kind:"article",id:"ending"} ] },
+    { kw:["もう終わりにしたい"], lv:10,
+      results:[ {kind:"file",id:"f08",title:"検討メモ｜客室メモ帳",url:"brewphone.files/memo_analysis",snip:"遺書と断定できる要素：なし。"},
+        {kind:"article",id:"ending"} ] }
+  ],
+
+  /* ---- 特殊ページ ---- */
+  specials: {
+    ef: { title:"\u201cE.F.\u201d に一致する情報",
+      body:`イニシャルのみでは、人物・団体を特定できません。
+複数の候補が存在する可能性があります。
+
+追加の情報（姓名・所属・場所など）を加えて、
+もう一度検索してください。` },
+    pattern: { title:"\u201cこの模様\u201d に一致する情報",
+      body:`模様やシンボルは、画像だけからは特定できません。
+由来や設置場所などの手がかりを加えて、再検索してください。`,
+      resolvedTitle:"模様の照合結果",
+      resolvedBody:`この模様は、Forêt農園の入口看板に一致します。
+
+Forêt農園は、十二年前に買収により消えた
+家族経営のコーヒー農園です。`,
+      resolvedFile:"f20" }
+  },
+
+  zero: { t1:"No strong results found.", t2:"Try another keyword.",
+    tries:["Hotel Lumière","Room 701","greenhouse","Oscar Laine"] },
+
+  /* ---- Trending Searches（Levelごと） ---- */
+  trending: {
+    1:["Oscar Laine","Hotel Lumière","Room 701","greenhouse","Aira Voss","Noël"],
+    2:["Aira Voss","Oscar Laine","資産整理","Room 701","Hotel Lumière","Noël"],
+    3:["Noël","Bar Lumière","greenhouse","Room 701","中庭","Hotel Lumière"],
+    4:["Oscar Laine","room service","持病薬","資産整理","Room 701","Hotel Lumière"],
+    5:["Marco Stein","Oscar Laine","投資家サロン","事業整理","Bar Lumière","Room 701"],
+    6:["Marco Stein","証言","Aira Voss","Oscar Laine","過去の取引","Room 701"],
+    7:["コースター","温室の木","greenhouse","Marco Stein","模様","Room 701"],
+    8:["Forêt農園","El Forest","12年前","コースター","温室の木","Marco Stein"],
+    9:["El Forest","特製ブレンド","飲み合わせ","Forêt農園","白いかけら","Marco Stein"],
+    10:["Forêt農園","El Forest","もう終わりにしたい","コースター","21:40の一杯","Series 1"]
+  },
+
+  /* ---- Top Stories（Levelごと・4件） ---- */
+  topStories: {
+    1:[ {kind:"article",id:"news1"},{kind:"article",id:"news2"},{kind:"article",id:"news3"},{kind:"article",id:"news4"} ],
+    2:[ {kind:"article",id:"assets"},{kind:"article",id:"news1"},{kind:"article",id:"news2"},{kind:"article",id:"news3"} ],
+    3:[ {kind:"hotel",page:"bar",title:"Bar Lumière｜夜のラウンジ",tag:"Hotel",thumb:"bar",source:"hotellumiere.site"},
+        {kind:"article",id:"news1"},{kind:"article",id:"news4"},{kind:"article",id:"news2"} ],
+    4:[ {kind:"article",id:"health"},
+        {kind:"hotel",page:"dining",title:"Room Service｜夜間は内線にて対応",tag:"Hotel",thumb:"lobby",source:"hotellumiere.site"},
+        {kind:"article",id:"assets"},{kind:"article",id:"news1"} ],
+    5:[ {kind:"person",id:"p_marco"},{kind:"article",id:"salonrel"},{kind:"article",id:"news3"},{kind:"article",id:"assets"} ],
+    6:[ {kind:"article",id:"law"},{kind:"article",id:"marcorel"},{kind:"person",id:"p_marco"},{kind:"article",id:"news1"} ],
+    7:[ {kind:"article",id:"news4"},
+        {kind:"hotel",page:"bar",title:"Bar Lumière｜備品について",tag:"Hotel",thumb:"bar",source:"hotellumiere.site"},
+        {kind:"article",id:"marcorel"},{kind:"article",id:"news2"} ],
+    8:[ {kind:"article",id:"foret"},
+        {kind:"hotel",page:"pastevents",title:"Forêt農園 コーヒーフェア（過去開催）",tag:"Hotel",thumb:"fair",source:"hotellumiere.site"},
+        {kind:"person",id:"p_elforest"},{kind:"article",id:"news4"} ],
+    9:[ {kind:"article",id:"interaction"},{kind:"article",id:"foret"},{kind:"person",id:"p_elforest"},
+        {kind:"hotel",page:"bar",title:"Bar Lumière｜夜のラウンジ",tag:"Hotel",thumb:"bar",source:"hotellumiere.site"} ],
+    10:[ {kind:"article",id:"ending"},{kind:"article",id:"foret"},{kind:"article",id:"interaction"},
+        {kind:"hotel",page:"pastevents",title:"Forêt農園 コーヒーフェア（過去開催）",tag:"Hotel",thumb:"fair",source:"hotellumiere.site"} ]
+  },
+
+  /* ---- Recently Indexed（Levelごと・3件） ---- */
+  recent: {
+    1:[ {kind:"hotel",page:"rooms",title:"Room 701｜Suite Room",url:"hotellumiere.site/rooms/suite"},
+        {kind:"hotel",page:"courtyard",title:"Hotel Lumière｜Courtyard",url:"hotellumiere.site/courtyard"},
+        {kind:"person",id:"p_noel",title:"Noël｜Hotel Lumière Front Desk",url:"brewsearch.people/noel-front-desk"} ],
+    2:[ {kind:"article",id:"career",title:"Aira Voss｜経歴",url:"brewsearch.people/aira-voss-career"},
+        {kind:"article",id:"assets",title:"ライン氏、資産整理を進めていたか",url:"brewsearch.news/business/laine-assets"},
+        {kind:"hotel",page:"rooms",title:"Room 701｜Suite Room",url:"hotellumiere.site/rooms/suite"} ],
+    3:[ {kind:"hotel",page:"bar",title:"Bar Lumière｜Hotel Lumière",url:"hotellumiere.site/bar"},
+        {kind:"file",id:"f11",title:"館内マップ（フロント提供）",url:"brewphone.files/facility_map"},
+        {kind:"hotel",page:"staff",title:"Garden Care｜スタッフ部門",url:"hotellumiere.site/staff"} ],
+    4:[ {kind:"file",id:"f12",title:"Room Service Log（当夜）",url:"brewphone.files/room_service_log"},
+        {kind:"article",id:"health",title:"心臓の持病と日常管理について",url:"brewsearch.general/health/heart-medication"},
+        {kind:"hotel",page:"bar",title:"Seasonal Drinks｜Bar Lumière",url:"hotellumiere.site/bar"} ],
+    5:[ {kind:"person",id:"p_marco",title:"Marco Stein｜企業買収コンサルタント",url:"brewsearch.people/marco-stein"},
+        {kind:"article",id:"salonrel",title:"投資家サロンをめぐる人間関係",url:"brewsearch.business/salon-relations"},
+        {kind:"hotel",page:"bar",title:"Bar Lumière｜Hotel Lumière",url:"hotellumiere.site/bar"} ],
+    6:[ {kind:"file",id:"f16",title:"ライン手書き文書（要約）",url:"brewphone.files/statement_draft"},
+        {kind:"article",id:"law",title:"証言・内部告発とは（一般）",url:"brewsearch.general/law/testimony"},
+        {kind:"article",id:"marcorel",title:"Marco Stein｜ラインとの関係",url:"brewsearch.people/marco-stein-relations"} ],
+    7:[ {kind:"file",id:"f18",title:"温室管理記録（一部）",url:"brewphone.files/greenhouse_log"},
+        {kind:"special",id:"pattern",title:"\u201cこの模様\u201dの検索",url:"brewsearch.images/pattern"},
+        {kind:"hotel",page:"bar",title:"Bar Lumière｜備品について",url:"hotellumiere.site/bar"} ],
+    8:[ {kind:"article",id:"foret",title:"Forêt農園（アーカイブ）",url:"brewsearch.archive/foret-farm"},
+        {kind:"person",id:"p_elforest",title:"El Forest｜Bar Lumière",url:"brewsearch.people/el-forest"},
+        {kind:"hotel",page:"pastevents",title:"Past Events｜Hotel Lumière",url:"hotellumiere.site/past-events"} ],
+    9:[ {kind:"article",id:"interaction",title:"一部の成分と薬の飲み合わせ（一般）",url:"brewsearch.general/health/interaction"},
+        {kind:"file",id:"f22",title:"当夜の飲み物について",url:"brewphone.files/last_cup"},
+        {kind:"file",id:"f23",title:"白いかけら・再考",url:"brewphone.files/fragment_reconsidered"} ],
+    10:[ {kind:"article",id:"ending",title:"Hotel Lumière事件、関係者の関与が判明",url:"brewsearch.news/lumiere-daily/case-conclusion"},
+        {kind:"article",id:"foret",title:"Forêt農園（アーカイブ）",url:"brewsearch.archive/foret-farm"},
+        {kind:"person",id:"p_elforest",title:"El Forest｜Bar Lumière",url:"brewsearch.people/el-forest"} ]
+  },
+
+  quickLinks: ["Home","Rooms","Courtyard","Dining","Bar Lumière","Staff","News","Past Events","FAQ"],
+
+  /* ---- Hotel Lumière 公式サイト ---- */
+  hotel: [
+    { id:"home", label:"Home", title:"Hotel Lumière", sub:"静寂と灯りに包まれる、丘の上のホテル。", hero:"night",
+      body:"Hotel Lumièreは、街の喧騒から少し離れた丘の上に佇む、静かな滞在のためのホテルです。客室、レストラン、バー、中庭を備え、訪れる方に穏やかな時間をお届けします。",
+      cards:[
+        {h:"Quiet Stay",t:"喧騒から離れた、静かな滞在。"},
+        {h:"Courtyard",t:"建物の中心に広がる、小さな中庭。"},
+        {h:"Bar Lumière",t:"夜にだけ灯る、宿泊者のためのラウンジバー。"},
+        {h:"Private Reservation",t:"大切なご予定に合わせた、静かな予約対応。"}] },
+    { id:"rooms", label:"Rooms", title:"Rooms",
+      body:"落ち着いた照明とやわらかな内装で整えられた客室。ひとりで過ごす夜にも、大切な誰かと過ごす朝にも、静かな時間を。",
+      cards:[
+        {h:"Standard Room",m:"Floor 2F–4F ／ View City ／ 1–2 guests",t:"街側の景色を望む、静かなスタンダードルーム。"},
+        {h:"Garden View Room",m:"Floor 3F–6F ／ Courtyard ／ 1–2 guests",t:"中庭を望む、穏やかな眺めの客室。"},
+        {h:"Suite Room",m:"Floor 7F ／ Courtyard ／ 1–2 guests ／ Private Check-in Available",t:"上層階に位置するVIP向けスイート。中庭を見下ろす大きな窓と、ゆったりとした室内空間を備えています。"}],
+      note:"一部客室では、チェックイン手続きに通常よりお時間をいただく場合があります。" },
+    { id:"courtyard", label:"Courtyard", title:"Courtyard", hero:"courtyard",
+      body:"Hotel Lumièreの中庭は、建物の中心に静かに広がる小さな庭です。季節の植物とやわらかな光が、滞在の時間に穏やかな余白をつくります。",
+      cards:[
+        {h:"Central Garden",t:"客室の窓からも望める、静かな中庭。夜には館内の灯りがガラスに反射し、昼とは違う表情を見せます。"},
+        {h:"Glass Greenhouse",t:"中庭の奥には、小さなガラス温室があります。季節の植物を保つための空間として、ホテルスタッフが日々手入れをしています。"},
+        {h:"Morning Care",t:"植物の管理は、毎朝スタッフが行っています。"}] },
+    { id:"dining", label:"Dining", title:"Dining",
+      body:"その土地の食材を活かした、静かな食事の時間。",
+      cards:[
+        {h:"Breakfast",t:"朝のやわらかな光の中で、ゆっくりとお過ごしください。"},
+        {h:"Dinner Reservation",t:"18:00以降は予約制ディナーを承っています。"},
+        {h:"Private Table",t:"ご商談や大切なご予定に合わせた、落ち着いた席のご相談も承ります。"}] },
+    { id:"bar", label:"Bar Lumière", title:"Bar Lumière", hero:"bar",
+      body:"夜のHotel Lumièreに静かに灯る、小さなバー。落ち着いた照明と、季節に合わせたドリンクをご用意しています。",
+      extraBody:[{lv:7,t:"ドリンクに合わせた小物にも、ささやかなこだわりを添えています。"}],
+      cards:[
+        {h:"Evening Lounge",t:"ご宿泊のお客様専用の、夜のラウンジ。"},
+        {h:"Seasonal Drinks",t:"季節に合わせたドリンクをご用意しています。"},
+        {h:"Quiet Counter",t:"静かに過ごせる、小さなカウンター席。"}] },
+    { id:"staff", label:"Staff", title:"Staff",
+      body:"Hotel Lumièreのスタッフ部門をご紹介します。",
+      cards:[
+        {h:"Front Desk",t:"チェックイン、宿泊記録、館内案内を担当します。VIP予約のお客様には、個別の確認手続きを行う場合があります。"},
+        {h:"Housekeeping",t:"客室の清掃と整備を担当します。"},
+        {h:"Restaurant",t:"朝食と予約制ディナーのサービスを担当します。"},
+        {h:"Bar",t:"夜のラウンジサービスを担当します。"},
+        {h:"Garden Care",t:"中庭と温室の植物管理を担当します。"}] },
+    { id:"news", label:"News", title:"News",
+      cards:[
+        {h:"中庭のメンテナンスを実施しました",t:"ガラス温室内の植物も、通常通りスタッフが管理しています。"},
+        {h:"冬季ディナー予約受付のお知らせ",t:"18:00以降のディナーは予約制です。"},
+        {h:"館内バー営業時間のお知らせ",t:"Bar Lumièreは、ご宿泊のお客様向けに夜間営業しています。席数限定。"},
+        {h:"VIPチェックイン手続きについて",t:"VIP予約のお客様には、通常のチェックインとは別に、確認事項のご案内を行う場合があります。お時間に余裕を持ってご来館ください。"}] },
+    { id:"pastevents", label:"Past Events", title:"Past Events",
+      cards:[
+        {h:"Autumn Piano Night",t:"秋の夜、ロビーに小さなピアノの音が灯りました。"},
+        {h:"Winter Candle Stay",t:"冬の滞在を、キャンドルの灯りとともに。"},
+        {h:"Garden Morning",t:"中庭で過ごす、静かな朝の時間。"},
+        {h:"Private Salon Evening",t:"宿泊者限定の小規模サロンイベント。落ち着いた空間で、参加者同士が静かに交流する時間となりました。"}],
+      extraCards:[{lv:8,h:"Forêt農園 コーヒーフェア（過去開催）",t:"かつて、Forêt農園のコーヒーを提供する催しを開催しました。農園の豆の香りとともに、静かな午後をお楽しみいただきました。",sign:true}] },
+    { id:"access", label:"Access", title:"Access",
+      body:"街の中心部から少し離れた丘の上にあります。",
+      cards:[
+        {h:"Address",t:"7 Lumière Hill, Old Town District"},
+        {h:"Entrance",t:"正面エントランスは、丘の道を上がった先にあります。"},
+        {h:"Courtyard Position",t:"中庭は建物の内側にあり、客室棟とレストラン棟の間に位置しています。"},
+        {h:"Bar Direction",t:"Bar Lumièreは、ロビー奥の廊下を進んだ先にあります。"}] },
+    { id:"gallery", label:"Gallery", title:"Gallery",
+      cards:[
+        {h:"Exterior at Night",t:"雨上がりの夜、静かに灯る外観。",thumb:"night"},
+        {h:"Lobby",t:"花の香りがかすかに残るロビー。",thumb:"lobby"},
+        {h:"Courtyard",t:"建物の中心に広がる小さな中庭。",thumb:"courtyard"},
+        {h:"Glass Greenhouse",t:"夜、館内の灯りを反射するガラス温室。",thumb:"green"},
+        {h:"Suite Window",t:"上層階の客室から中庭を望む窓辺。",thumb:"morning"},
+        {h:"Bar Entrance",t:"間接照明に照らされた、バーの入口。",thumb:"bar"}] },
+    { id:"faq", label:"FAQ", title:"FAQ",
+      cards:[
+        {h:"チェックインにはどのくらい時間がかかりますか？",t:"通常は数分で完了しますが、VIP予約や追加確認が必要な場合は、通常よりお時間をいただくことがあります。"},
+        {h:"中庭は利用できますか？",t:"はい。ただし、ガラス温室内は管理区域のため、スタッフのみ立ち入り可能です。"},
+        {h:"Bar Lumièreは宿泊者以外も利用できますか？",t:"原則としてご宿泊のお客様向けのラウンジバーです。"},
+        {h:"レストランの予約は必要ですか？",t:"18:00以降のディナーは予約制です。"},
+        {h:"客室から中庭は見えますか？",t:"一部の客室では、中庭を望むことができます。"}] }
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   BrewPhone ── Final Deduction / 解決編データ
+   ・正解はSHA-256ハッシュ照合（平文を置かない）
+   ============================================================ */
+window.BREW_FINAL = {
+
+  lockedNote: "Final Deductionは、Day.9のBrew Code入力後に利用できます。",
+
+  intro: {
+    lead:`コーヒーを淹れる、最後の数分間。
+あなたは、4人目の探偵として、答えを出す。`,
+    blocks:[
+`その夜、Bar Lumièreに、灯りがついていた。
+
+カウンターの向こうに、エル。
+
+いつもと同じ、静かな手つきで、グラスを拭いていた。
+
+ブリュー、リッシュ、カプくんが、店に入る。
+
+エルは、顔を上げ、少しだけ微笑んだ。
+
+「いらっしゃいませ」
+
+まるで、こうなることを、ずっと前から知っていたように。
+
+ブリューは、カウンターに、一枚のコースターを置いた。
+
+エルが、いつも客に出す、あのコースター。
+
+「この模様のことを、聞きに来ました」
+
+エルの手が、止まった。
+
+今度は、一拍では、なかった。
+
+長い、沈黙だった。
+
+「……いつ、気づかれましたか」
+
+エルは、静かに言った。
+
+ブリューは、答えた。
+
+「木を見たときから、ずっと、引っかかっていました。
+あなたの手が、一度だけ止まった夜から」`,
+`エルは、コースターを、そっと撫でた。
+
+「Forêt。森。私の、家族の農園です」
+
+声は、震えていなかった。
+
+むしろ、どこか、安らいでいた。
+
+「十二年前、あの農園は、消えました。
+不当な買収でした。書類の上では、合法だった。
+でも、あれは、奪ったんです。私たちから、すべてを」
+
+リッシュが、口を開きかけて、やめた。
+
+「私は、この街に流れ着いて、このホテルで働き始めました。
+偶然です。本当に、偶然だった」
+
+エルは、窓の外の、温室を見た。
+
+「そして、ある日、この人が来た。オスカー・ライン。
+農園を、奪った側の、出資者。
+——常連に、なりました。毎晩、私の淹れる一杯を、飲みに」`,
+`「私は、木を、持ち込みました」
+
+エルは、続けた。
+
+「農園に、最後まで残っていた、一本。
+誰にも言わず、温室に。
+搬入の記録に、農園の名は、書けませんでした」
+
+カプくんが、小さくうなずく。
+
+あの、空欄。
+
+「毎朝、水をやりました。
+この人が泊まる、部屋の、真下で。
+——ばかげているでしょう。
+でも、そうしないと、私は、自分を保てなかった」
+
+ブリューは、静かに聞いていた。
+
+「あの夜、ラインさんは、温室の木を見た。そして、気づいた」
+
+「ええ」
+
+エルは、目を閉じた。
+
+「フロントの者に、尋ねたそうです。
+『あの木は、どこから来たのか』と。
+——気づいたんです。あれが、Forêtの木だと。
+そして、たぶん、私のことも」`,
+`「あの夜、私は、いつもの一杯を、用意しました」
+
+エルの声が、少しだけ、低くなる。
+
+「ただ、一つだけ、いつもと違うものを、混ぜて」
+
+店の中が、静まりかえる。
+
+「バカな話です。ずっと、できませんでした。
+毎晩、一杯を出すたびに、できると思って、できなかった。
+
+でも、あの夜——ラインが、木に気づいた夜。
+私は、思ったんです。もう、今しかない、と」
+
+――ここで、前パートは終わる。
+
+ブリューが、最後の問いを、投げかける直前で、
+物語は、あなたに委ねられる。`],
+    invite:`ここから先は、あなたが答える番です。
+
+ブリューたちは、もう答えにたどり着いています。
+あなたは、4人目の探偵。
+この10日間で見てきたものから、あなたの答えを、出してください。` },
+
+  questions: [
+    { q:"オスカー・ラインを死に至らせたのは、誰か。",
+      opts:["エル・フォレスト","マルコ・シュタイン","アイラ・ヴォス","ノエル"],
+      hash:"bc90b5ea775c629a6e7089bbbddedd7a9c5183bec936cbdf0655b042fbfe5cc6" },
+    { q:"死の、直接の手段は。",
+      opts:["持病薬を、過量に服用させた","飲み物に含まれた成分と、持病薬の組み合わせ","直接的な毒物を、投与した","事故、あるいは偶然"],
+      hash:"e4b5985f2d194bbc5b3ee0f3a310adafd23e76c9199e1ca292300aa15ead029a" },
+    { q:"その、動機は。",
+      opts:["証言を、阻止するため","十二年前に奪われた、故郷への復讐","金銭、あるいは遺産のため","口論の末の、衝動"],
+      hash:"3ce6416cc79f955f1e738c1a1bb52605955c3a4d663246cffb2a46c57591421a" },
+    { q:"メモ「もう終わりにしたい」の、本当の意味は。",
+      opts:["自ら、命を終わらせる決意","十二年間の沈黙を終わらせ、証言する決意","取引関係を、終わらせる意思","ホテル滞在を、切り上げる意思"],
+      hash:"88b662c6aa1ca35e0d34b9bf336fd121b14c8d673be26e328ae918c48cc0e924" }
+  ],
+
+  titles: {
+    4:{ rank:"名探偵", note:"ブリューたちと肩を並べる「4人目の探偵」" },
+    3:{ rank:"探偵",   note:"真相の、ほとんどに辿り着いた" },
+    2:{ rank:"助手",   note:"事件の輪郭は、掴んでいた" },
+    1:{ rank:"助手",   note:"事件の輪郭は、掴んでいた" },
+    0:{ rank:"見習い", note:"もう一杯、淹れ直そう" }
+  },
+
+  resolution: {
+    title:"コースターの裏に、農園があった",
+    blocks:[
+`ブリューの、最後の問いは、静かだった。
+
+「なぜ、あの夜だったんですか」
+
+エルは、答えた。
+
+「木に、気づかれたからです。
+気づかれたら、もう、終わりだと思った。
+私が、木を持ち込んだことも。恨んでいたことも。ぜんぶ」
+
+ブリューは、首を振った。
+
+「違います」
+
+「え?」
+
+「ラインさんは、あなたを、告発するつもりじゃなかった」
+
+ブリューは、証言の下書きの写しを、カウンターに置いた。
+
+関係者のイニシャルの中の、E.F.。
+
+「ラインさんは、昔の取引を、自分から証言するつもりでした。
+自分の罪を、公にする。
+そして、その前に——会って、謝りたい人がいた、と」
+
+エルの、表情が、変わる。
+
+「E.F.。エル・フォレスト。あなたです」`,
+`「ラインさんは、木を見て気づいた。あなたが、この場所にいることに。
+そして、たぶん、ほっとした。
+ずっと、探していた相手が、目の前にいた」
+
+ブリューの声は、静かだった。
+
+「あの夜、ラインさんは、あなたに会いに行くつもりでした。
+証言よりも、先に。
+『許してもらえるとは思わない。それでも、話さなければならない』
+——秘書の方に、そう言っていたそうです」
+
+エルの手から、布巾が、落ちた。
+
+「あの一杯を飲んだあと、ラインさんは、メモを書きました。
+『もう終わりにしたい』。
+あれは、遺書じゃない。
+十二年間、黙っていた自分を、終わりにする。
+証言して、償う。その、決意でした」
+
+店の中に、エルの、押し殺した声が、漏れた。
+
+「——謝り、たかった?私に?」
+
+「ええ」
+
+「そんな……そんなの、聞いてない。
+私は、私は、ずっと……」
+
+エルは、カウンターに、崩れ落ちた。
+
+故郷を奪った男は、謝りに来ようとしていた。
+その男を、謝られる前に、殺してしまった。
+
+それが、エルの、犯した罪の、本当の形だった。`,
+`リッシュが、泣いていた。
+カプくんは、何も言えずに、床を見ていた。
+
+ブリューは、静かに、コースターを、エルの前に、置き直した。
+
+「Forêtの、看板の模様ですね」
+
+エルは、涙のなかで、うなずいた。
+
+「忘れ、たくなかった。
+だから、店のコースターに、こっそり。
+……誰も、気づかないと、思っていました」
+
+「一人だけ、気づいた人がいました」
+
+ブリューは言った。
+
+「ラインさんです。たぶん、あの夜、この模様も、見ていた」
+
+窓の外、温室の木が、朝の光に、静かに濡れていた。
+
+故郷の、最後の一本。
+
+それは、これからも、そこに在り続ける。
+
+誰が、水をやるのだろう。
+
+ブリューは、ふと、そんなことを思った。`],
+
+    clues:[
+      { c:"白いかけら", first:"Day.1", m:"過量服薬ではなく、いつも通り薬を飲んだ証拠。自殺説の否定", file:"f23" },
+      { c:"メモ「もう終わりにしたい」", first:"Day.1", m:"命ではなく、十二年の沈黙を終わらせ証言する決意", file:"f08" },
+      { c:"15分のズレ", first:"Day.1", m:"ラインが温室に寄り、Forêtの木に気づいた時間", file:"f10" },
+      { c:"温室のコーヒーの木", first:"Day.1", m:"エルが故郷から持ち込んだ、最後の一本", file:"f20" },
+      { c:"コースターの模様", first:"開封時から手元に", m:"Forêt農園の入口看板。エルが忘れないために", file:"f19" },
+      { c:"袋の裏の模様", first:"Day.1〜10", m:"10袋を並べると、農園の看板が完成する", file:null },
+      { c:"E.F.", first:"Day.2", m:"El Forest。ラインが謝罪に会おうとしていた相手", file:"f16" },
+      { c:"アイラの封筒", first:"Day.2", m:"証言準備資料。アイラは忠実な協力者だった", file:"f17" },
+      { c:"21:40の一杯", first:"Day.2→Day.4", m:"エルの特製ハーブティー。凶器", file:"f22" },
+      { c:"エルの手が止まった夜", first:"Day.5", m:"木＝故郷を突かれ、動揺を隠した瞬間", file:"f15" },
+      { c:"搬入元の空欄", first:"Day.7", m:"書けば、エルにたどりつくから", file:"f18" },
+      { c:"El Forest＝Forêt＝森", first:"Day.5→Day.8", m:"名前が、最初から答えだった", file:"f21" }
+    ],
+
+    coaster:`お手元のコースターを、もう一度、見てください。
+その模様は、Forêt農園の、入口看板でした。`,
+    bag:`そして、10日ぶんの袋を、順番に並べてみてください。
+DAY.1から、DAY.10へ。
+
+——同じ、模様が、現れます。
+
+エルが、忘れたくなかったもの。
+ラインが、最後に、気づいたもの。
+あなたが、10日間、手のひらで、温めていたもの。
+
+この袋は、真相まで、捨てないで。
+その意味が、いま、分かったと思います。`,
+
+    epilogue:`事件から、しばらく経った。
+
+温室の木は、まだ、そこにある。
+ホテルの誰かが、毎朝、水をやっているらしい。
+
+ブリューたちは、時々、あのコーヒーのことを、思い出す。
+エルが淹れた、最後の一杯のことを。
+
+「ねえ」
+
+リッシュが、言った。
+
+「もし、あの夜、ラインさんが、先に謝ってたら」
+
+「分からない」
+
+ブリューは、コーヒーを淹れながら、答えた。
+
+「でも、ひとつだけ、確かなことがある」
+
+「なに?」
+
+ブリューは、カップを、三つ、置いた。
+
+「——謝るのも、許すのも、遅すぎることがある。
+だから、私たちは、まだ間に合ううちに、それをやる」
+
+三人は、静かに、コーヒーを飲んだ。
+
+いつもの、なんでもない一杯を。
+
+それが、どれだけ、かけがえのないものか、知りながら。`,
+    fin:"Series 1 — 完"
+  }
+};
+
+</script>
+<script>
+(function(){
+"use strict";
+var D = window.BREW_DATA, W = window.BREW_WEB, F = window.BREW_FINAL;
+var LSKEY = "brewphone_s1_v1";
+
+/* ---------- state ---------- */
+function load(){ try{ return JSON.parse(localStorage.getItem(LSKEY)) || null; }catch(e){ return null; } }
+var S = load() || { lv:0, read:{}, noteTab:"brew", ded:null };
+function save(){ try{ localStorage.setItem(LSKEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- sha256 (sync, ascii) ---------- */
+function sha256(ascii){
+  function rr(v,a){return(v>>>a)|(v<<(32-a));}
+  var mp=Math.pow,mw=mp(2,32),res="",words=[],abl=ascii.length*8,i,j;
+  var h=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,ic={};
+  for(var cd=2;pc<64;cd++){ if(!ic[cd]){ for(i=0;i<313;i+=cd)ic[i]=cd; h[pc]=(mp(cd,.5)*mw)|0; k[pc++]=(mp(cd,1/3)*mw)|0; } }
+  ascii+="\x80"; while(ascii.length%64-56)ascii+="\x00";
+  for(i=0;i<ascii.length;i++){ j=ascii.charCodeAt(i); if(j>>8)return; words[i>>2]|=j<<((3-i)%4*8); }
+  words[words.length]=(abl/mw)|0; words[words.length]=abl;
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),oh=h; h=h.slice(0,8);
+    for(i=0;i<64;i++){ var w15=w[i-15],w2=w[i-2],a=h[0],e=h[4];
+      var t1=h[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&h[5])^(~e&h[6]))+k[i]+(w[i]=i<16?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&h[1])^(a&h[2])^(h[1]&h[2]));
+      h=[(t1+t2)|0].concat(h); h[4]=(h[4]+t1)|0; }
+    for(i=0;i<8;i++)h[i]=(h[i]+oh[i])|0;
+  }
+  for(i=0;i<8;i++)for(j=3;j+1;j--){ var b=(h[i]>>(j*8))&255; res+=((b<16)?0:"")+b.toString(16); }
+  return res;
+}
+
+/* ---------- utils ---------- */
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var PEOPLE = {
+  "Brew":{c:"#2C4A38",i:"B"}, "Rish":{c:"#A9603F",i:"R"}, "Cap":{c:"#C9AF7F",i:"C"},
+  "Aira Voss":{c:"#6B5138",i:"A"}, "Noël / Front Desk":{c:"#4E5A50",i:"N"},
+  "Brew / Brewlish探偵事務所":{c:"#2C4A38",i:"B"}
+};
+function av(name){ var p=PEOPLE[name]||{c:"#8C8578",i:name.charAt(0)}; return p; }
+function fileById(id){ for(var i=0;i<D.files.length;i++) if(D.files[i].id===id) return D.files[i]; return null; }
+function mailsUnlocked(){ return D.mails.filter(function(m){return m.day<=S.lv;}); }
+function unreadCount(){ return mailsUnlocked().filter(function(m){return !S.read[m.id];}).length; }
+
+/* motif svg */
+function motifSVG(color, size, sw){
+  var p = W.motif.map(function(d){return '<path d="'+d+'"/>';}).join("");
+  return '<svg width="'+size+'" height="'+Math.round(size*110/120)+'" viewBox="0 0 120 110" fill="none" stroke="'+color+'" stroke-width="'+(sw||5)+'" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+}
+function signSVG(w){
+  var fr = W.signFrame.map(function(d){return '<path d="'+d+'" stroke-width="7"/>';}).join("");
+  return '<svg width="'+w+'" viewBox="0 0 500 200" fill="none" stroke="#C9AF7F" stroke-linecap="round" stroke-linejoin="round">'+
+    fr+'<g transform="translate(190,42) scale(1.05)" stroke-width="6">'+W.motif.map(function(d){return '<path d="'+d+'"/>';}).join("")+'</g></svg>';
+}
+function thumbStyle(key){ return 'background:'+(W.thumbs[key]||W.thumbs.paper); }
+function icoSVG(name){
+  var s='stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  switch(name){
+    case "mail": return '<svg width="28" height="28" viewBox="0 0 24 24" '+s+'><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7.5 L12 13 L20 7.5"/></svg>';
+    case "files": return '<svg width="28" height="28" viewBox="0 0 24 24" '+s+'><path d="M3.5 7 a2 2 0 0 1 2-2 h4 l2 2.5 h7 a2 2 0 0 1 2 2 v8 a2 2 0 0 1-2 2 h-13 a2 2 0 0 1-2-2 z"/></svg>';
+    case "notes": return '<svg width="28" height="28" viewBox="0 0 24 24" '+s+'><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5 h7 M8.5 12 h7 M8.5 15.5 h4"/></svg>';
+    case "search": return '<svg width="28" height="28" viewBox="0 0 24 24" '+s+'><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2 L20 20"/></svg>';
+    case "hotel": return '<svg width="28" height="28" viewBox="0 0 24 24" '+s+'><path d="M5 20 V6 a2 2 0 0 1 2-2 h10 a2 2 0 0 1 2 2 v14 M3.5 20 h17"/><path d="M9 8 h1.6 M13.4 8 h1.6 M9 11.5 h1.6 M13.4 11.5 h1.6 M10.8 20 v-3.5 h2.4 V20"/></svg>';
+    case "ded": return '<svg width="28" height="28" viewBox="0 0 24 24" '+s+'><path d="M4.5 8.5 h11 v5.5 a5.5 5.5 0 0 1-11 0 z"/><path d="M15.5 10 h1.8 a2.4 2.4 0 0 1 0 4.8 h-2"/><path d="M8 5.5 q-1.2-1.6.4-2.8 M12 5.5 q-1.2-1.6.4-2.8"/></svg>';
+    case "sglass": return '<svg width="44" height="44" viewBox="0 0 24 24" stroke="rgba(140,133,120,.8)" stroke-width="1.6" stroke-linecap="round" fill="none"><circle cx="10.5" cy="10.5" r="6"/><path d="M15.2 15.2 L20 20"/></svg>';
+    case "lockpad": return '<svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5 V8 a4 4 0 0 1 8 0 v2.5"/></svg>';
+    case "clip": return '<svg width="16" height="16" viewBox="0 0 24 24" stroke="#A98E5D" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M8 12.5 L14.5 6 a3 3 0 0 1 4.2 4.2 L10 19 a4.6 4.6 0 0 1-6.5-6.5 L11 5"/></svg>';
+    case "doc": return '<svg width="20" height="20" viewBox="0 0 24 24" stroke="#A98E5D" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 h8 l4 4 V20.5 h-12 z"/><path d="M14 3.5 V8 h4"/></svg>';
+    case "globe": return '<svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12 h17 M12 3.5 c-5.5 5-5.5 12 0 17 c5.5-5 5.5-12 0-17"/></svg>';
+    case "back": return '<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 L8 12 l6.5 6.5"/></svg>';
+  }
+  return "";
+}
+
+/* ---------- routing ---------- */
+var stack = [];
+var $app = document.getElementById("app");
+function go(route, replace){
+  if(replace) stack[stack.length-1] = route; else stack.push(route);
+  render();
+}
+function back(){ if(stack.length>1){ stack.pop(); render(); } else { stack=[{n:"home"}]; render(); } }
+function home(){ stack=[{n:"home"}]; render(); }
+function cur(){ return stack[stack.length-1]; }
+
+/* ---------- status bar ---------- */
+function drawStatus(dark){
+  var d = new Date();
+  var hh = String(d.getHours()).padStart(2,"0"), mm = String(d.getMinutes()).padStart(2,"0");
+  var sb = document.getElementById("statusbar");
+  sb.className = dark ? "dark":"";
+  sb.innerHTML =
+    '<span>'+hh+':'+mm+'</span>'+
+    '<span class="carrier">'+icoSVG("globe")+' BREWNET</span>'+
+    '<span class="batt"><svg width="24" height="12" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="21" height="11" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="3" y="3" width="14" height="7" rx="1.5" fill="currentColor"/><rect x="23.5" y="4.5" width="2" height="4" rx="1" fill="currentColor" fill-opacity=".5"/></svg></span>';
+}
+setInterval(function(){ var r=cur(); if(r) drawStatus(isDark(r.n)); }, 30000);
+function isDark(n){ return n==="lock"||n==="code"||n==="ded"||n==="resol"; }
+
+/* ---------- render dispatch ---------- */
+function render(){
+  var r = cur();
+  drawStatus(isDark(r.n));
+  var html = "";
+  switch(r.n){
+    case "lock": html = vLock(false); break;
+    case "code": html = vLock(true); break;
+    case "home": html = vHome(); break;
+    case "mail": html = vMail(); break;
+    case "mailView": html = vMailView(r.id); break;
+    case "files": html = vFiles(); break;
+    case "fileView": html = vFileView(r.id); break;
+    case "notes": html = vNotes(); break;
+    case "search": html = vSearch(); break;
+    case "results": html = vResults(r.q); break;
+    case "article": html = vArticle(r.id); break;
+    case "special": html = vSpecial(r.id); break;
+    case "hotel": html = vHotel(r.page||"home"); break;
+    case "ded": html = vDeduction(); break;
+    case "resol": html = vResolution(); break;
+  }
+  $app.innerHTML = '<div class="screen" data-scr="'+r.n+'">'+html+'</div>';
+  var scr = $app.firstChild;
+  if(r.n==="results"||r.n==="search"){ var inp=scr.querySelector(".sbar input"); if(inp&&r.focus){ inp.focus(); } }
+  if(r.n==="lock"||r.n==="code"){ var ci=scr.querySelector(".codeinput"); if(ci) setTimeout(function(){ci.focus();},150); }
+}
+
+/* ---------- navbar helper ---------- */
+function navbar(title, opts){
+  opts=opts||{};
+  return '<div class="navbar">'+
+    '<button class="backbtn" data-act="'+(opts.home?'home':'back')+'">'+icoSVG("back")+(opts.home?'ホーム':'戻る')+'</button>'+
+    '<div class="ttl">'+esc(title)+'</div></div>';
+}
+
+/* ================= LOCK / CODE ================= */
+function vLock(asOverlay){
+  return '<div class="lockbg"><div class="lockinner">'+
+    '<div class="lockmark">'+motifSVG("#C9AF7F", 42, 6)+'</div>'+
+    '<div class="lock-series">Brewlish Mystery · Series 1</div>'+
+    '<div class="lock-title">Hotel Lumière事件</div>'+
+    '<div class="lock-case">BrewPhone — 調査端末</div>'+
+    '<div class="lock-lead">'+(S.lv===0
+      ? 'コーヒー袋の物語を読み終えたら、\n最後に記された <b style="color:var(--gold)">Brew Code</b> を入力してください。\nそのDayまでの調査資料が解放されます。'
+      : '新しい Brew Code を入力すると、\n次のDayの資料が解放されます。')+'</div>'+
+    '<input class="codeinput" id="codeIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ENTER BREW CODE" maxlength="12">'+
+    '<div class="codeerr" id="codeErr"></div>'+
+    '<button class="codebtn" data-act="submitCode">照 合 す る</button>'+
+    (S.lv>0?'<button class="codeskip" data-act="'+(asOverlay?'back':'home')+'">入力せずに戻る</button>':'')+
+    '</div><div class="lockfoot">Brewlish Coffee — Drink &amp; Detect</div></div>';
+}
+function submitCode(){
+  var inp = document.getElementById("codeIn"), err = document.getElementById("codeErr");
+  var code = (inp.value||"").trim().toUpperCase().replace(/\s/g,"");
+  if(!code){ inp.focus(); return; }
+  var lv = D.codes[code];
+  if(lv===undefined){
+    err.textContent = "照合できません。袋のコードをもう一度確認してください。";
+    inp.classList.remove("shake"); void inp.offsetWidth; inp.classList.add("shake");
+    return;
+  }
+  if(lv<=S.lv){
+    err.textContent = "このコードは、すでに解放済みです。";
+    return;
+  }
+  var prev = S.lv;
+  S.lv = lv; save();
+  playUnlock(lv, prev);
+}
+function playUnlock(lv, prev){
+  var fx = document.getElementById("unlockfx");
+  var day = D.days[Math.min(lv,10)-1];
+  fx.innerHTML = '<div class="ring"><span class="d">'+(lv===10?"FIN":"DAY."+lv)+'</span></div>'+
+    '<div class="t">「'+esc(day.title)+'」</div>'+
+    '<div class="s">Access Level '+lv+' — Unlocked</div>';
+  fx.classList.add("on");
+  setTimeout(function(){
+    fx.classList.remove("on");
+    stack=[{n:"home", glowFrom:prev}];
+    render();
+    setTimeout(function(){
+      var rows = $app.querySelectorAll(".tl-row.open");
+      for(var i=prev;i<Math.min(lv,rows.length);i++){ if(rows[i]) rows[i].classList.add("glow"); }
+    },80);
+  }, 2100);
+}
+
+/* ================= HOME ================= */
+function vHome(){
+  var unread = unreadCount();
+  var apps = [
+    {k:"mail", lb:"Mail", bg:"linear-gradient(160deg,#3E5B48,#2C4A38)", badge:unread},
+    {k:"files", lb:"Files", bg:"linear-gradient(160deg,#8A6E4B,#6B5138)"},
+    {k:"notes", lb:"Notes", bg:"linear-gradient(160deg,#D6BE8E,#BCA06C)"},
+    {k:"search", lb:"BrewSearch", bg:"linear-gradient(160deg,#5C5546,#403A2E)"},
+    {k:"hotel", lb:"Hotel Site", bg:"linear-gradient(160deg,#2A3B31,#1F3B2C)"},
+    {k:"ded", lb:"Final Deduction", bg:"linear-gradient(160deg,#7A5A38,#4A3626)", dim:S.lv<9}
+  ];
+  var grid = apps.map(function(a){
+    return '<button class="appicon'+(a.dim?' dim':'')+'" data-act="app" data-app="'+a.k+'">'+
+      '<span class="ic" style="background:'+a.bg+';color:#F4EDE0">'+icoSVG(a.k)+'</span>'+
+      '<span class="lb">'+a.lb+'</span>'+
+      (a.badge?'<span class="badge">'+a.badge+'</span>':'')+'</button>';
+  }).join("");
+  var rows = D.days.map(function(d){
+    var open = S.lv>=d.d;
+    return '<div class="tl-row '+(open?'open':'lock')+'">'+
+      '<span class="tl-num">'+(d.d===10?'FIN':'DAY.'+d.d)+'</span>'+
+      '<span class="tl-t">'+(open?esc(d.title):(d.d===10?'Final Deductionから到達':'？？？'))+'</span>'+
+      '<span class="tl-st">'+(open?'UNLOCKED':'LOCKED')+'</span></div>';
+  }).join("");
+  return '<div class="home-head">'+
+      '<div class="home-brand"><h1>BrewPhone</h1><span class="lv">Access Level '+S.lv+' / 10</span></div>'+
+      '<div class="home-case">Series 1「Hotel Lumière事件」— あなたは4人目の探偵</div>'+
+      '<div class="lvbar"><i style="width:'+(S.lv*10)+'%"></i></div>'+
+    '</div>'+
+    '<div class="appgrid">'+grid+'</div>'+
+    '<div class="tl-h"><b>調査タイムライン</b><span>Investigation</span></div>'+
+    '<div class="tl">'+rows+'</div>'+
+    '<div class="home-foot">'+
+      (S.lv<9?'<button class="entercode" data-act="enterCode">Brew Code を入力する</button>':'')+
+      '<button class="resetbtn" data-act="reset">Reset Investigation</button>'+
+    '</div>';
+}
+
+/* ================= MAIL ================= */
+function vMail(){
+  var ms = mailsUnlocked();
+  var html = navbar("Mail",{home:true}) + '<div class="apptitle">Mail</div><div class="appsub">Brewlish Investigation Inbox</div>';
+  if(!ms.length) html += '<div class="note-empty">まだメールは届いていません。<br>Brew Codeを入力して調査を始めてください。</div>';
+  var lastDay = 0;
+  ms.slice().reverse().forEach(function(m){
+    if(m.day!==lastDay){ html += '<div class="mail-day-sep">Day.'+m.day+'</div>'; lastDay=m.day; }
+    var p = av(m.from);
+    html += '<button class="mailrow" data-act="mail" data-id="'+m.id+'">'+
+      '<span class="m-dot'+(S.read[m.id]?' off':'')+'"></span>'+
+      '<span class="mavatar" style="background:'+p.c+'">'+p.i+'</span>'+
+      '<span class="m-body"><span class="m-top"><span class="m-from">'+esc(m.from)+'</span><span class="m-day">'+m.time+'</span></span>'+
+      '<span class="m-subj">'+esc(m.subject)+'</span>'+
+      '<span class="m-prev">'+esc(m.body.replace(/\n+/g," ").slice(0,42))+'…</span></span></button>';
+  });
+  if(S.lv<9){
+    html += '<div class="lockedrow" style="color:rgba(140,133,120,.75)">'+icoSVG("lockpad")+'<span>Day.'+(S.lv+1)+' のメールは、次のBrew Codeで解放されます。</span></div>';
+  }
+  return html+'<div style="height:30px"></div>';
+}
+function vMailView(id){
+  var m = D.mails.filter(function(x){return x.id===id;})[0];
+  if(!m) return navbar("Mail")+'<div class="note-empty">メールが見つかりません。</div>';
+  S.read[id]=1; save();
+  var p = av(m.from);
+  var att = (m.attach||[]).map(function(fid){
+    var f = fileById(fid); if(!f) return "";
+    return '<button class="attcard" data-act="file" data-id="'+fid+'">'+icoSVG("doc")+
+      '<span class="fn">'+esc(f.name)+'</span><span class="ft">'+f.type+'</span></button>';
+  }).join("");
+  return navbar("Day."+m.day+" のメール")+
+    '<div class="mv-head"><div class="mv-subj">'+esc(m.subject)+'</div>'+
+    '<div class="mv-meta"><span class="mavatar" style="background:'+p.c+'">'+p.i+'</span>'+
+    '<span class="who"><div class="nm">'+esc(m.from)+'</div><div class="tm">Day.'+m.day+' · '+m.time+' · To: 4人目の探偵</div></span></div></div>'+
+    '<div class="mv-body">'+esc(m.body)+'</div>'+
+    (att?'<div class="mv-att"><div class="mv-att-h">Attachments</div>'+att+'</div>':'<div style="height:40px"></div>');
+}
+
+/* ================= FILES ================= */
+var FTYPES = {
+  case:{lb:"CASE FILE", c:"#2C4A38"},
+  field:{lb:"FIELD NOTE", c:"#5C5546"},
+  record:{lb:"HOTEL RECORD", c:"#6B5138"},
+  photo:{lb:"PHOTO EVIDENCE", c:"#A9603F"},
+  interview:{lb:"INTERVIEW LOG", c:"#4E5A50"},
+  report:{lb:"ANALYSIS", c:"#8A6E4B"},
+  archive:{lb:"ARCHIVE", c:"#3E4A33"}
+};
+function vFiles(){
+  var html = navbar("Files",{home:true})+'<div class="apptitle">Files</div><div class="appsub">Evidence &amp; Records — '+D.files.filter(function(f){return f.day<=S.lv;}).length+' / '+D.files.length+' unlocked</div><div class="filegrid">';
+  D.files.forEach(function(f){
+    var t = FTYPES[f.type];
+    if(f.day<=S.lv){
+      html += '<button class="fcard" data-act="file" data-id="'+f.id+'">'+
+        '<span class="ftab" style="background:'+t.c+'1A;color:'+t.c+'">DAY.'+f.day+'</span>'+
+        '<span class="f-info"><span class="f-kind" style="color:'+t.c+'">'+t.lb+'</span>'+
+        '<div class="f-title">'+esc(f.title)+'</div><div class="f-name">'+esc(f.name)+'</div></span></button>';
+    } else {
+      html += '<div class="fcard lockf"><span class="ftab" style="background:rgba(60,52,43,.15);color:#5C5546">DAY.'+f.day+'</span>'+
+        '<span class="f-info"><span class="f-kind" style="color:#8C8578;display:flex;align-items:center;gap:5px">'+icoSVG("lockpad")+' LOCKED</span>'+
+        '<div class="redact" style="width:72%"></div><div class="redact" style="width:46%"></div></span></div>';
+    }
+  });
+  return html+'</div>';
+}
+function specialHTML(f){
+  switch(f.special){
+    case "memo": return '<div class="sp-memo"><div class="lines"></div><div class="hand">もう終わりにしたい</div><div class="lines"></div><div class="lines"></div></div><div style="text-align:center;font-size:10px;color:var(--wgray);margin-top:8px;font-family:var(--latin);letter-spacing:.14em">ROOM 701 — MEMO PAD</div>';
+    case "envelope": return '<div class="sp-env"><span class="tag">PHOTO · LOUNGE</span></div>';
+    case "fragment": return '<div class="sp-frag"><span class="bit"></span><span class="scale">SCALE ×8</span></div>';
+    case "compare": return '<div class="sp-compare">'+
+      '<div class="half" style="background:linear-gradient(165deg,#2A211A,#4A3626)">'+motifSVG("rgba(201,175,127,.9)",64,6)+'<div class="cap" style="color:rgba(244,237,224,.6)">Bar — Coaster</div></div>'+
+      '<div class="half" style="background:linear-gradient(165deg,#39503F,#2C4A38)">'+motifSVG("rgba(244,237,224,.85)",64,6)+'<div class="cap" style="color:rgba(244,237,224,.6)">Greenhouse — Plate</div></div></div>';
+    case "sign": return '<div class="sp-sign">'+signSVG(240)+'<div class="cap">Forêt Farm — Entrance Sign</div></div>';
+  }
+  return "";
+}
+function vFileView(id){
+  var f = fileById(id);
+  if(!f || f.day>S.lv) return navbar("Files")+'<div class="note-empty">'+icoSVG("lockpad")+'<br>この資料は、まだ解放されていません。</div>';
+  var t = FTYPES[f.type];
+  var body = "";
+  if(f.special) body += specialHTML(f);
+  (f.sections||[]).forEach(function(sec){
+    if(sec.lv && S.lv<sec.lv) return;
+    if(sec.h) body += '<div class="doc-h">'+esc(sec.h)+'</div>';
+    if(sec.rows){
+      body += '<div class="doc-rows">'+sec.rows.map(function(r){
+        return '<div class="doc-row"><span class="k">'+esc(r.k)+'</span><span class="v'+(r.blank?' blank':'')+'">'+esc(r.v)+'</span></div>';
+      }).join("")+'</div>';
+    }
+    if(sec.t) body += '<div class="doc-t">'+esc(sec.t)+'</div>';
+    if(sec.q) body += '<div class="doc-q">'+esc(sec.q)+'</div>';
+  });
+  var memos = "";
+  if(f.memos && f.memos.length){
+    memos = '<hr><div class="doc-memo"><div class="doc-memo-h">Detective Memos</div>'+
+      f.memos.map(function(m){
+        var p = av(m.who);
+        var nm = m.who==="Cap"?"Cap-kun":m.who;
+        return '<div class="memo"><span class="mv" style="background:'+p.c+'">'+p.i+'</span><span class="mt"><b>'+nm+'</b>'+esc(m.t)+'</span></div>';
+      }).join("")+'</div>';
+  }
+  return navbar(t.lb)+
+    '<div class="doc" style="--doc-c:'+t.c+'">'+
+    '<div class="doc-kind">'+t.lb+' · DAY.'+f.day+'</div>'+
+    '<div class="doc-title">'+esc(f.title)+'</div>'+
+    '<div class="doc-file">'+esc(f.name)+'</div><hr>'+body+memos+'</div>';
+}
+
+/* ================= NOTES ================= */
+var NOTE_META = {
+  brew:{nm:"Brew", c:"#2C4A38", sub:"冷静な観察者"},
+  rish:{nm:"Rish", c:"#A9603F", sub:"感情で走る"},
+  cap:{nm:"Cap-kun", c:"#BCA06C", sub:"小さな違和感係"}
+};
+function vNotes(){
+  var tab = S.noteTab||"brew";
+  var tabs = Object.keys(NOTE_META).map(function(k){
+    var m = NOTE_META[k];
+    return '<button class="notetab'+(k===tab?' on':'')+'" data-act="noteTab" data-tab="'+k+'">'+
+      '<span class="dot" style="background:'+(k===tab?'#C9AF7F':m.c)+'"></span>'+m.nm+'</button>';
+  }).join("");
+  var meta = NOTE_META[tab];
+  var ns = (D.notes[tab]||[]).filter(function(n){return n.day<=S.lv;});
+  var body = ns.length ? ns.slice().reverse().map(function(n){
+    return '<div class="note" style="border-left:3px solid '+meta.c+'">'+
+      '<div class="nd" style="color:'+meta.c+'">Day.'+n.day+' — '+esc(meta.nm)+'</div>'+
+      '<div class="nt">'+esc(n.t)+'</div></div>';
+  }).join("") : '<div class="note-empty">まだノートがありません。</div>';
+  return navbar("Notes",{home:true})+'<div class="apptitle">Notes</div><div class="appsub">'+esc(meta.nm)+' — '+esc(meta.sub)+'</div>'+
+    '<div class="notetabs">'+tabs+'</div><div class="notewrap">'+body+'</div>';
+}
+
+/* ================= SEARCH ================= */
+function storyCard(st){
+  var a = st.id ? W.articles[st.id] : st;
+  var thumb = a.thumb||"paper", tag = a.tag||"", src = a.source||st.source||"";
+  var act = st.kind==="hotel" ? 'data-act="hotel" data-page="'+st.page+'"' : (st.kind==="person"||st.kind==="article") ? 'data-act="article" data-id="'+st.id+'"' : '';
+  return '<button class="story" '+act+'><span class="th" style="'+thumbStyle(thumb)+'">'+(tag?'<span class="tag">'+esc(tag)+'</span>':'')+
+    (a.sign?'<span style="position:absolute;right:10px;bottom:8px">'+motifSVG("rgba(244,237,224,.8)",30,7)+'</span>':'')+
+    '</span><span class="tx"><span class="tt">'+esc(a.title||st.title)+'</span><span class="src">'+esc(src)+'</span></span></button>';
+}
+function vSearch(){
+  var lv = Math.max(1, Math.min(S.lv,10));
+  if(S.lv<1) return navbar("BrewSearch",{home:true})+'<div class="note-empty">BrewSearchは、最初のBrew Code入力後に利用できます。</div>';
+  var stories = (W.topStories[lv]||[]).map(storyCard).join("");
+  var trend = (W.trending[lv]||[]).map(function(t,i){
+    return '<button class="chip" data-act="searchQ" data-q="'+esc(t)+'"><span class="n">'+(i+1)+'</span>'+esc(t)+'</button>';
+  }).join("");
+  var rec = (W.recent[lv]||[]).map(function(r){
+    var act = r.kind==="hotel"?'data-act="hotel" data-page="'+r.page+'"':
+              r.kind==="file"?'data-act="file" data-id="'+r.id+'"':
+              r.kind==="special"?'data-act="special" data-id="'+r.id+'"':
+              'data-act="article" data-id="'+r.id+'"';
+    var title = r.title||(W.articles[r.id]&&W.articles[r.id].title)||"";
+    var url = r.url||(W.articles[r.id]&&W.articles[r.id].url)||"";
+    return '<button class="recrow" '+act+'>'+icoSVG("doc")+'<span class="ti"><span class="a">'+esc(title)+'</span><br><span class="u">'+esc(url)+'</span></span></button>';
+  }).join("");
+  var ql = W.quickLinks.map(function(q){
+    var pg = W.hotel.filter(function(h){return h.label===q||h.title===q;})[0];
+    var page = pg?pg.id:(q==="Home"?"home":null);
+    return page?'<button class="chip" data-act="hotel" data-page="'+page+'">'+esc(q)+'</button>':'';
+  }).join("");
+  return navbar("BrewSearch",{home:true})+
+    '<div class="apptitle" style="font-family:var(--latin);letter-spacing:.06em">BrewSearch</div>'+
+    '<div class="appsub">Indexed for Access Level '+S.lv+'</div>'+
+    '<div class="sbarwrap"><div class="sbar">'+icoSVG("search").replace('width="28" height="28"','width="17" height="17"')+
+    '<input id="sq" type="search" placeholder="事件について検索…" autocomplete="off"><button class="chip" data-act="doSearch" style="flex:none">検索</button></div></div>'+
+    '<div class="sec-h"><b>Top Stories</b><span>Level '+S.lv+'</span></div><div class="stories">'+stories+'</div>'+
+    '<div class="sec-h"><b>Trending Searches</b><span>Now</span></div><div class="trend">'+trend+'</div>'+
+    '<div class="sec-h"><b>Recently Indexed</b><span>New</span></div><div class="rec">'+rec+'</div>'+
+    '<div class="sec-h"><b>Quick Links</b><span>hotellumiere.site</span></div><div class="qlinks">'+ql+'</div>';
+}
+function runQuery(q){
+  var nq = q.toLowerCase().replace(/\s+/g,"");
+  var out = [], seen = {};
+  W.searchIndex.forEach(function(entry){
+    if(entry.lv > S.lv) return;
+    var hit = entry.kw.some(function(k){
+      var nk = k.toLowerCase().replace(/\s+/g,"");
+      return nk && (nq.indexOf(nk)>=0 || nk.indexOf(nq)>=0) && Math.min(nk.length,nq.length)>=2 || nk===nq;
+    });
+    if(!hit) return;
+    entry.results.forEach(function(r){
+      var key = r.kind+"_"+(r.id||r.page)+"_"+(r.title||"");
+      if(seen[key]) return; seen[key]=1;
+      out.push(r);
+    });
+  });
+  return out;
+}
+function vResults(q){
+  var res = runQuery(q);
+  var html = navbar("BrewSearch")+
+    '<div class="sbarwrap"><div class="sbar">'+icoSVG("search").replace('width="28" height="28"','width="17" height="17"')+
+    '<input id="sq" type="search" value="'+esc(q)+'" autocomplete="off"><button class="chip" data-act="doSearch" style="flex:none">検索</button></div></div>';
+  if(!res.length){
+    html += '<div class="zero">'+icoSVG("sglass")+'<div class="z1">'+esc(W.zero.t1)+'</div><div class="z2">「'+esc(q)+'」に一致する情報は、まだインデックスされていません。<br>'+esc(W.zero.t2)+'</div>'+
+      '<div class="tries">'+W.zero.tries.map(function(t){return '<button class="chip" data-act="searchQ" data-q="'+esc(t)+'">'+esc(t)+'</button>';}).join("")+'</div></div>';
+    return html;
+  }
+  html += '<div class="res-meta">'+res.length+' results — indexed for Level '+S.lv+'</div><div class="res">';
+  res.forEach(function(r){
+    var act, url, title, snip;
+    if(r.kind==="article"||r.kind==="person"){
+      var a = W.articles[r.id];
+      act = 'data-act="article" data-id="'+r.id+'"'; url=a.url; title=a.title; snip=a.paras[0];
+    } else if(r.kind==="hotel"){
+      act = 'data-act="hotel" data-page="'+r.page+'"'; url=r.url; title=r.title; snip=r.snip;
+    } else if(r.kind==="file"){
+      act = 'data-act="file" data-id="'+r.id+'"'; url=r.url; title=r.title; snip=r.snip;
+    } else if(r.kind==="special"){
+      act = 'data-act="special" data-id="'+r.id+'"'; url="brewsearch.images/query"; title=W.specials[r.id].title; snip="—";
+    }
+    html += '<button class="rescard" '+act+'><span class="u">'+icoSVG("globe")+' '+esc(url)+'</span>'+
+      '<div class="t">'+esc(title)+'</div><div class="s">'+esc((snip||"").slice(0,72))+(snip&&snip.length>72?"…":"")+'</div></button>';
+  });
+  return html+'</div>';
+}
+function vArticle(id){
+  var a = W.articles[id];
+  if(!a) return navbar("BrewSearch")+'<div class="note-empty">ページが見つかりません。</div>';
+  var paras = a.paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join("");
+  (a.extraParas||[]).forEach(function(ep){ if(S.lv>=ep.lv) paras += '<p class="upd">'+esc(ep.t)+'</p>'; });
+  var head;
+  if(a.kind==="person"){
+    var initial = a.title.charAt(0);
+    head = '<div class="personhead"><span class="pv" style="'+thumbStyle(a.thumb)+'">'+esc(initial)+'</span>'+
+      '<span><div class="art src" style="font-family:var(--latin);font-size:10.5px;letter-spacing:.1em;color:var(--gold2);font-weight:700">'+esc(a.source)+'</div></span></div>';
+  } else {
+    head = '<div class="art-hero" style="'+thumbStyle(a.thumb)+'">'+
+      (a.sign?'<span style="position:absolute;right:18px;top:18px">'+motifSVG("rgba(244,237,224,.75)",44,6)+'</span>':'')+
+      '<span class="tag">'+esc(a.tag)+'</span></div>';
+  }
+  return navbar(a.source)+head+
+    '<div class="art">'+(a.kind==="person"?'':'<div class="src">'+esc(a.source)+'</div>')+
+    '<h2>'+esc(a.title)+'</h2><div class="url">'+esc(a.url)+'</div>'+paras+'</div>';
+}
+function vSpecial(id){
+  var sp = W.specials[id];
+  if(!sp) return navbar("BrewSearch")+'<div class="note-empty">ページが見つかりません。</div>';
+  var resolved = (id==="pattern" && S.lv>=8);
+  var html = navbar("BrewSearch")+'<div class="art" style="padding-top:26px">'+
+    '<div class="src">BrewSearch Images</div>'+
+    '<h2>'+esc(resolved?sp.resolvedTitle:sp.title)+'</h2>';
+  if(id==="pattern"){
+    html += '<div style="margin:18px 0;text-align:center;padding:22px;border-radius:14px;background:linear-gradient(165deg,#2A211A,#4A3626)">'+motifSVG("rgba(201,175,127,.9)",84,6)+'</div>';
+  }
+  html += '<p>'+esc(resolved?sp.resolvedBody:sp.body).replace(/\n/g,"<br>")+'</p>';
+  if(resolved && sp.resolvedFile){
+    html += '<div class="mv-att" style="padding:18px 0 0"><button class="attcard" data-act="file" data-id="'+sp.resolvedFile+'">'+icoSVG("doc")+'<span class="fn">foret_farm_day8.pdf</span><span class="ft">archive</span></button></div>';
+  }
+  return html+'</div>';
+}
+
+/* ================= HOTEL SITE ================= */
+function vHotel(pageId){
+  var pg = W.hotel.filter(function(h){return h.id===pageId;})[0] || W.hotel[0];
+  var nav = W.hotel.map(function(h){
+    return '<button class="'+(h.id===pg.id?'on':'')+'" data-act="hotel" data-page="'+h.id+'" data-replace="1">'+esc(h.label)+'</button>';
+  }).join("");
+  var body = "";
+  if(pg.hero) body += '<div class="hs-hero" style="'+thumbStyle(pg.hero)+'"><span class="ht">'+(pg.id==="home"?"LUMIÈRE":esc(pg.title.toUpperCase()))+'</span></div>';
+  body += '<div class="hs-body">';
+  if(!pg.hero) body += '<div class="hs-title">'+esc(pg.title)+'</div>';
+  if(pg.sub) body += '<div class="hs-sub">'+esc(pg.sub)+'</div>';
+  if(pg.body) body += '<div class="hs-lead">'+esc(pg.body)+'</div>';
+  (pg.extraBody||[]).forEach(function(eb){ if(S.lv>=eb.lv) body += '<div class="hs-lead" style="color:var(--brown2)">'+esc(eb.t)+'</div>'; });
+  var cards = (pg.cards||[]).slice();
+  (pg.extraCards||[]).forEach(function(ec){ if(S.lv>=ec.lv) cards.push(ec); });
+  if(cards.length){
+    body += '<div class="hs-cards">'+cards.map(function(c){
+      return '<div class="hs-card'+(c.lv?' newcard':'')+'">'+
+        (c.thumb?'<div class="gth" style="'+thumbStyle(c.thumb)+'"></div>':'')+
+        (c.sign?'<div style="margin-bottom:10px;text-align:center;padding:14px;border-radius:10px;background:linear-gradient(165deg,#3E4A33,#2C4A38)">'+signSVG(210)+'</div>':'')+
+        '<div class="h">'+esc(c.h)+'</div>'+(c.m?'<div class="m">'+esc(c.m)+'</div>':'')+
+        (c.t?'<div class="t">'+esc(c.t)+'</div>':'')+'</div>';
+    }).join("")+'</div>';
+  }
+  if(pg.note) body += '<div class="hs-note">※ '+esc(pg.note)+'</div>';
+  body += '</div>';
+  return navbar("hotellumiere.site")+
+    '<div class="hs-top"><div class="hs-brand">'+motifSVG("#C9AF7F",26,8)+'<span><div class="nm">HOTEL LUMIÈRE</div><div class="sub">Quiet Stay on the Hill</div></span></div>'+
+    '<div class="hs-nav">'+nav+'</div></div>'+body+
+    '<div class="hs-foot"><div class="f1">HOTEL LUMIÈRE</div><div class="f2">7 Lumière Hill, Old Town District — Guests Only Bar · Courtyard · Glass Greenhouse</div></div>';
+}
+
+/* ================= FINAL DEDUCTION ================= */
+var dedSel = [null,null,null,null];
+function vDeduction(){
+  if(S.lv<9){
+    return '<div class="dedbg">'+navbar("Final Deduction")+
+      '<div class="ded-locked">'+icoSVG("lockpad")+'<br><br>'+esc(F.lockedNote)+'<br><br>いまは、Day.'+S.lv+' まで解放されています。</div></div>';
+  }
+  if(S.ded && S.ded.done) return vVerdict();
+  var blocks = F.intro.blocks.map(function(b){return '<div class="storyblock">'+esc(b)+'</div>';}).join("");
+  var qs = F.questions.map(function(q,qi){
+    var opts = q.opts.map(function(o,oi){
+      return '<button class="opt'+(dedSel[qi]===oi?' sel':'')+'" data-act="opt" data-q="'+qi+'" data-o="'+oi+'"><span class="rb"></span>'+esc(o)+'</button>';
+    }).join("");
+    return '<div class="qcard"><div class="qn">QUESTION '+(qi+1)+' / 4</div><div class="qq">'+esc(q.q)+'</div>'+opts+'</div>';
+  }).join("");
+  var ready = dedSel.every(function(x){return x!==null;});
+  return '<div class="dedbg">'+navbar("Final Deduction")+
+    '<div class="ded-head"><div class="ded-eyebrow">Final Deduction</div>'+
+    '<div class="ded-title">最後の推理</div>'+
+    '<div class="ded-lead">'+esc(F.intro.lead)+'</div></div>'+blocks+
+    '<div class="ded-invite">'+esc(F.intro.invite)+'</div>'+qs+
+    '<button class="ded-submit" data-act="submitDed" '+(ready?'':'disabled')+'>推理を提出する</button></div>';
+}
+function submitDed(){
+  var score = 0, marks = [];
+  F.questions.forEach(function(q,qi){
+    var ok = sha256("BREWQ"+(qi+1)+":"+dedSel[qi]) === q.hash;
+    if(ok) score++;
+    marks.push(ok);
+  });
+  S.ded = { done:1, score:score, sel:dedSel.slice(), marks:marks };
+  S.lv = 10; save();
+  var fx = document.getElementById("unlockfx");
+  fx.innerHTML = '<div class="ring"><span class="d">FIN</span></div>'+
+    '<div class="t">「'+esc(D.days[9].title)+'」</div>'+
+    '<div class="s">All Records Unlocked — Level 10</div>';
+  fx.classList.add("on");
+  setTimeout(function(){ fx.classList.remove("on"); stack=[{n:"home"},{n:"ded"}]; render(); }, 2100);
+}
+function vVerdict(){
+  var t = F.titles[S.ded.score]||F.titles[0];
+  var rev = F.questions.map(function(q,qi){
+    var ok = S.ded.marks[qi];
+    return '<div class="r"><span class="mark" style="color:'+(ok?'#C9AF7F':'#C88B72')+'">'+(ok?'◯':'✕')+'</span><span>Q'+(qi+1)+'　'+esc(q.opts[S.ded.sel[qi]])+'</span></div>';
+  }).join("");
+  return '<div class="dedbg">'+navbar("Final Deduction")+
+    '<div class="ded-head"><div class="ded-eyebrow">Verdict</div></div>'+
+    '<div class="verdict"><div class="sc">'+S.ded.score+' / 4</div><div class="rk">'+esc(t.rank)+'</div><div class="nt">'+esc(t.note)+'</div></div>'+
+    '<div class="qreview">'+rev+'</div>'+
+    '<button class="ded-submit" data-act="resol">解決編を読む　——「'+esc(F.resolution.title)+'」</button></div>';
+}
+
+/* ================= RESOLUTION ================= */
+function vResolution(){
+  var blocks = F.resolution.blocks.map(function(b){return '<div class="storyblock">'+esc(b)+'</div>';}).join("");
+  var clues = F.resolution.clues.map(function(c){
+    return '<div class="cluerow"><span class="cc">'+esc(c.c)+'</span><span class="cm"><span class="fd">'+esc(c.first)+'</span>'+esc(c.m)+'</span></div>';
+  }).join("");
+  var bags = "";
+  for(var i=0;i<10;i++){
+    bags += '<div class="bag"><svg viewBox="'+W.bagTiles[i]+'" width="100%" height="82%" fill="none" stroke="#6B5138" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid slice">'+
+      '<g transform="translate(130,18) scale(2.2)">'+W.motif.map(function(d){return '<path d="'+d+'"/>';}).join("")+'</g></svg><span class="dl">DAY.'+(i+1)+'</span></div>';
+  }
+  return '<div class="dedbg">'+navbar("解決編")+
+    '<div class="resol-head"><div class="ded-eyebrow">Series 1 — Resolution</div>'+
+    '<div class="resol-title">「'+esc(F.resolution.title)+'」</div></div>'+
+    blocks+
+    '<div class="sec-h" style="padding:26px 24px 4px"><b style="color:var(--cream)">伏線一覧</b><span style="color:rgba(201,175,127,.7)">All Clues</span></div>'+
+    '<div class="cluetable">'+clues+'</div>'+
+    '<div class="coasterbox">'+motifSVG("#C9AF7F",74,6)+'<div class="cap">'+esc(F.resolution.coaster)+'</div></div>'+
+    '<div class="coasterbox"><div class="cap" style="margin-top:0">'+esc(F.resolution.bag)+'</div><div class="bagrow">'+bags+'</div></div>'+
+    '<div class="storyblock" style="margin-top:24px">'+esc(F.resolution.epilogue)+'</div>'+
+    '<div class="fin">— '+esc(F.resolution.fin)+' —</div>'+
+    '<div class="resol-foot"><button class="ghostbtn" data-act="home">BrewPhoneのホームへ</button></div></div>';
+}
+
+/* ================= events ================= */
+document.getElementById("app").addEventListener("click", function(ev){
+  var el = ev.target.closest("[data-act]");
+  if(!el) return;
+  var act = el.getAttribute("data-act");
+  switch(act){
+    case "back": back(); break;
+    case "home": home(); break;
+    case "submitCode": submitCode(); break;
+    case "enterCode": go({n:"code"}); break;
+    case "reset":
+      if(confirm("調査をリセットしますか？\nすべての解放状態と推理の記録が消えます。")){
+        try{ localStorage.removeItem(LSKEY); }catch(e){}
+        S = { lv:0, read:{}, noteTab:"brew", ded:null }; dedSel=[null,null,null,null];
+        stack=[{n:"lock"}]; render();
+      }
+      break;
+    case "app":
+      var app = el.getAttribute("data-app");
+      if(app==="ded") go({n:"ded"});
+      else if(app==="hotel") go({n:"hotel", page:"home"});
+      else go({n:app});
+      break;
+    case "mail": go({n:"mailView", id:el.getAttribute("data-id")}); break;
+    case "file": go({n:"fileView", id:el.getAttribute("data-id")}); break;
+    case "noteTab": S.noteTab = el.getAttribute("data-tab"); save(); render(); break;
+    case "article": go({n:"article", id:el.getAttribute("data-id")}); break;
+    case "special": go({n:"special", id:el.getAttribute("data-id")}); break;
+    case "hotel":
+      go({n:"hotel", page:el.getAttribute("data-page")}, el.getAttribute("data-replace")==="1" && cur().n==="hotel");
+      break;
+    case "searchQ": go({n:"results", q:el.getAttribute("data-q")}); break;
+    case "doSearch":
+      var q = (document.getElementById("sq")||{}).value||"";
+      if(q.trim()) go({n:"results", q:q.trim()}, cur().n==="results");
+      break;
+    case "opt":
+      dedSel[+el.getAttribute("data-q")] = +el.getAttribute("data-o");
+      var y = $app.firstChild.scrollTop;
+      render(); $app.firstChild.scrollTop = y;
+      break;
+    case "submitDed": submitDed(); break;
+    case "resol": go({n:"resol"}); break;
+  }
+});
+document.getElementById("app").addEventListener("keydown", function(ev){
+  if(ev.key!=="Enter") return;
+  if(ev.target.id==="codeIn") submitCode();
+  if(ev.target.id==="sq"){ var q=ev.target.value; if(q.trim()) go({n:"results", q:q.trim()}, cur().n==="results"); }
+});
+
+/* ---------- boot ---------- */
+stack = [ S.lv===0 ? {n:"lock"} : {n:"home"} ];
+render();
+})();
+</script>
+</body>
+</html>
